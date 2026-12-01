@@ -1,0 +1,525 @@
+{
+  "runId": "run_2026-11-29T16-49-05-061Z",
+  "startedAt": "2026-11-29T16:49:05.061Z",
+  "completedAt": "2026-11-29T16:49:31.073Z",
+  "status": "SUCCESS",
+  "provider": "local",
+  "model": "gdd-rule-engine-v2.3.2",
+  "humanInterventions": 0,
+  "totalElapsedMs": 26012,
+  "stages": {
+    "content": {
+      "stage": "CONTENT_GENERATION",
+      "provider": "local",
+      "model": "gdd-rule-engine-v2.3.2",
+      "targetScore": 92,
+      "humanInterventions": 0,
+      "elapsedMs": 7,
+      "estimatedTokens": {
+        "input": 30721,
+        "output": 9960,
+        "total": 40681
+      },
+      "scenarios": [
+        {
+          "scenarioId": "campaign_brief",
+          "artifactType": "CAMPAIGN_BRIEF",
+          "title": "Match 4: Blimp Stadium Cup — Pre-Match Story & Visual Scene Brief",
+          "elapsedMs": 5,
+          "humanInterventions": 0,
+          "initialScore": 20,
+          "finalScore": 100,
+          "totalGain": 80,
+          "refinementRounds": 2,
+          "scoreTrajectory": [
+            20,
+            80,
+            100
+          ],
+          "finalViolationCount": 0,
+          "estimatedInputTokens": 7849,
+          "estimatedOutputTokens": 2608,
+          "finalArtifact": {
+            "matchTitle": "Match 4: Blimp Stadium Cup (Varsity League — 18×11 MEDIUM Grid, 22 Turns/Half)",
+            "visualDirection": "Bright 3-step cel-shaded Toybox Toon (MeshToonMaterial) arena under a sunny #6ECBFF sky: Player's Neon Blue (#00A8FF) squad defends the South Mascot Castle while Opponent's Fiery Orange (#FF6B1A) squad defends under the North Giant Scoreboard Blimp. Features authentic U8 markings—solid white Halfway Line, 3×3 Penalty/Goalie Box, 1-cell Goal Area, Corner Arcs, and Golden-Yellow (#FFE047) dashed Build-Out Lines at x = 6 and x = 12 (zero Penalty Spot or Arc).",
+            "rosterSpotlight": "Your 6v6 1-2-1-2 Toybox Knights & Rogues squad takes the pitch: the Armored Anchor Man Goalie (⚓ GK), Plumed Heater-Shield Knights (🛡️ DL/DR), the adorable Chunky Tiny Pony Midfielder (🐴 MID), and agile Hooded Rogues (🗡️ FL/FR) winning the ball with friendly stationary poke-check steals.",
+            "cameraAndControls": "Turn-based PLANNING -> RESOLUTION_3A_BALL -> RESOLUTION_3B_BOTS in First-Person On-Pitch Mode with the Coach's Drone View Toggle, tilt-to-peek Coach's Tablet, and 8-way compass pad. Use the Radial Menu \"CLAIM\" wedge (never labeled INTERCEPT), launch 2-turn HIGH_KICK arcs, and watch animated LED visors (HAPPY, SURPRISE, WHIFF, GOAL)!",
+            "featureCallout": "100% offline single-player match (localStorage sportingSpiritSave_v1 only, zero accounts, zero online leaderboards). Draws are legal and good teamwork banks up to 200 Spirit Points (SP)!"
+          }
+        },
+        {
+          "scenarioId": "cosmetic_bundle",
+          "artifactType": "COSMETIC_ITEM",
+          "title": "Locker Room Update — 3 New Unlockable Cosmetics",
+          "elapsedMs": 1,
+          "humanInterventions": 0,
+          "initialScore": 28,
+          "finalScore": 100,
+          "totalGain": 72,
+          "refinementRounds": 2,
+          "scoreTrajectory": [
+            28,
+            82,
+            100
+          ],
+          "finalViolationCount": 0,
+          "estimatedInputTokens": 7761,
+          "estimatedOutputTokens": 2824,
+          "finalArtifact": {
+            "bundleName": "Toybox Blimp & Castle Spirit Pack",
+            "items": [
+              {
+                "id": "headgear_blimp_goggles",
+                "name": "Scoreboard Blimp Pilot Goggles",
+                "category": "headgear",
+                "costSp": 125,
+                "proceduralPreset": "goggles_blimp",
+                "description": "Chunky Toybox Toon brass goggles styled after the North Giant Scoreboard Blimp, framing your bot's LED face visor (HAPPY/SURPRISE/WHIFF/GOAL) in Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A). 100% cosmetic-only.",
+                "unlockNote": "Unlockable in the 4-role Locker Room for 125 SP (saved locally in sportingSpiritSave_v1)."
+              },
+              {
+                "id": "trail_castle_stars",
+                "name": "Mascot Castle Star-Spark Trail",
+                "category": "trail",
+                "costSp": 100,
+                "proceduralPreset": "particles_castle_stars",
+                "description": "Bright 3-step cel-shaded hover-thruster trail emitting Golden-Yellow (#FFE047) and Neon Blue (#00A8FF) storybook sparkles behind your Anchor Man Goalie, Heater-Shield Knights, Tiny Pony Midfielder, or Hooded Rogues (<= 12 particles in reducedMotion).",
+                "unlockNote": "Unlockable in the Locker Room for 100 SP earned via Passing Triangles (+10 SP) and Rule Quizzes (+25 SP)."
+              },
+              {
+                "id": "ball_sunburst_toon",
+                "name": "Sporting Spirit Trophy Ball",
+                "category": "celebrationBall",
+                "costSp": 175,
+                "proceduralPreset": "ball_sunburst_toon",
+                "description": "Enlarged Toybox Toon soccer ball (r = 1.04) with crossed dark pentagon bands that pops Golden-Yellow (#FFE047) celebratory stars (<= 60 particles) when you score—zero gameplay bonuses.",
+                "unlockNote": "Unlockable offline for 175 SP (within the 200 SP/match cap); zero ads, accounts, or IAP."
+              }
+            ]
+          }
+        },
+        {
+          "scenarioId": "coach_voice_pack",
+          "artifactType": "COACH_VOICE_PACK",
+          "title": "Sideline Coach — 3 New Event Voice Clips",
+          "elapsedMs": 0,
+          "humanInterventions": 0,
+          "initialScore": 6,
+          "finalScore": 100,
+          "totalGain": 94,
+          "refinementRounds": 2,
+          "scoreTrajectory": [
+            6,
+            88,
+            100
+          ],
+          "finalViolationCount": 0,
+          "estimatedInputTokens": 7546,
+          "estimatedOutputTokens": 2426,
+          "finalArtifact": {
+            "packTitle": "Peewee Soccer Stars — Sideline Coach Pack",
+            "clips": [
+              {
+                "id": "COACH_GOALKICK_TIP",
+                "triggerEvent": "WHISTLE_BLOWN",
+                "priority": 2,
+                "script": "Goal Kick! Orange waits behind the yellow Build-Out Line—pass to your Knight!",
+                "visualCue": "Golden-Yellow (#FFE047) dashed Build-Out Line pulses; teammate Knight chip glows 🎯 and Radial Menu shows \"CLAIM\" (never INTERCEPT)."
+              },
+              {
+                "id": "COACH_STEAL_PRAISE",
+                "triggerEvent": "BALL_STOLEN",
+                "priority": 3,
+                "script": "Zip-zap! Awesome clean poke-check steal by your Hooded Rogue!",
+                "visualCue": "HAPPY LED visor holds 1.5s on your Neon Blue (#00A8FF) Hooded Rogue after the stationary poke-check steal (no cell swap)."
+              },
+              {
+                "id": "COACH_TRAIL_SPEECH",
+                "triggerEvent": "BOT_MISTAKE_TRIGGERED",
+                "priority": 3,
+                "script": "Keep your chin up, team! Focus on Passing Triangles and sporting spirit!",
+                "visualCue": "Coach Subtitle Toast + localService===true TTS encourages teamwork; opponent Mercy Rule scales slapstick WHIFF/OVERSHOOT chance while player bots keep 0% mistakes."
+              }
+            ]
+          }
+        },
+        {
+          "scenarioId": "quiz_card",
+          "artifactType": "QUIZ_CARD",
+          "title": "Dead-Ball Rule Quiz — New Corner Kick & Throw-In Teaching Cards",
+          "elapsedMs": 0,
+          "humanInterventions": 0,
+          "initialScore": 42,
+          "finalScore": 100,
+          "totalGain": 58,
+          "refinementRounds": 2,
+          "scoreTrajectory": [
+            42,
+            90,
+            100
+          ],
+          "finalViolationCount": 0,
+          "estimatedInputTokens": 7565,
+          "estimatedOutputTokens": 2102,
+          "finalArtifact": {
+            "cards": [
+              {
+                "quizId": "quiz_corner_keepout_v2",
+                "setPieceType": "CORNER_KICK",
+                "illustrationHeader": "🚩 📐 ⚽",
+                "question": "Corner Kick! How many grid squares away must defending Orange bots stand from the corner ball?",
+                "choices": [
+                  "😬 Right on top of the corner flag!",
+                  "📏 At least 2 grid squares away!",
+                  "🏰 All the way back by the Mascot Castle!"
+                ],
+                "correctIndex": 1,
+                "teachBackLine": "Awesome sporting spirit! Defenders stay 2 grid squares back while the Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A) Anchor Man Goalie can BLOCK inside the 3×3 box!"
+              },
+              {
+                "quizId": "quiz_throwin_direct_v2",
+                "setPieceType": "THROW_IN",
+                "illustrationHeader": "🙌 📏 ⚽",
+                "question": "Sideline Throw-In! What happens if a throw-in rolls straight into the goal without touching any bot?",
+                "choices": [
+                  "🎉 It counts for double points!",
+                  "🧤 No goal! Another bot must touch it first, or it's a Goal Kick!",
+                  "🎈 The Giant Scoreboard Blimp catches the ball!"
+                ],
+                "correctIndex": 1,
+                "teachBackLine": "Great U8 rule mastery! Throw-Ins stay on the ground (20% range, no direct goals), while 2-turn HIGH_KICK arcs fly aloft on Turn 1! Read aloud via local-only Coach TTS (+25 SP 1st try / +10 SP retry)."
+              }
+            ]
+          }
+        }
+      ],
+      "artifactsByScenario": {
+        "campaign_brief": {
+          "matchTitle": "Match 4: Blimp Stadium Cup (Varsity League — 18×11 MEDIUM Grid, 22 Turns/Half)",
+          "visualDirection": "Bright 3-step cel-shaded Toybox Toon (MeshToonMaterial) arena under a sunny #6ECBFF sky: Player's Neon Blue (#00A8FF) squad defends the South Mascot Castle while Opponent's Fiery Orange (#FF6B1A) squad defends under the North Giant Scoreboard Blimp. Features authentic U8 markings—solid white Halfway Line, 3×3 Penalty/Goalie Box, 1-cell Goal Area, Corner Arcs, and Golden-Yellow (#FFE047) dashed Build-Out Lines at x = 6 and x = 12 (zero Penalty Spot or Arc).",
+          "rosterSpotlight": "Your 6v6 1-2-1-2 Toybox Knights & Rogues squad takes the pitch: the Armored Anchor Man Goalie (⚓ GK), Plumed Heater-Shield Knights (🛡️ DL/DR), the adorable Chunky Tiny Pony Midfielder (🐴 MID), and agile Hooded Rogues (🗡️ FL/FR) winning the ball with friendly stationary poke-check steals.",
+          "cameraAndControls": "Turn-based PLANNING -> RESOLUTION_3A_BALL -> RESOLUTION_3B_BOTS in First-Person On-Pitch Mode with the Coach's Drone View Toggle, tilt-to-peek Coach's Tablet, and 8-way compass pad. Use the Radial Menu \"CLAIM\" wedge (never labeled INTERCEPT), launch 2-turn HIGH_KICK arcs, and watch animated LED visors (HAPPY, SURPRISE, WHIFF, GOAL)!",
+          "featureCallout": "100% offline single-player match (localStorage sportingSpiritSave_v1 only, zero accounts, zero online leaderboards). Draws are legal and good teamwork banks up to 200 Spirit Points (SP)!"
+        },
+        "cosmetic_bundle": {
+          "bundleName": "Toybox Blimp & Castle Spirit Pack",
+          "items": [
+            {
+              "id": "headgear_blimp_goggles",
+              "name": "Scoreboard Blimp Pilot Goggles",
+              "category": "headgear",
+              "costSp": 125,
+              "proceduralPreset": "goggles_blimp",
+              "description": "Chunky Toybox Toon brass goggles styled after the North Giant Scoreboard Blimp, framing your bot's LED face visor (HAPPY/SURPRISE/WHIFF/GOAL) in Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A). 100% cosmetic-only.",
+              "unlockNote": "Unlockable in the 4-role Locker Room for 125 SP (saved locally in sportingSpiritSave_v1)."
+            },
+            {
+              "id": "trail_castle_stars",
+              "name": "Mascot Castle Star-Spark Trail",
+              "category": "trail",
+              "costSp": 100,
+              "proceduralPreset": "particles_castle_stars",
+              "description": "Bright 3-step cel-shaded hover-thruster trail emitting Golden-Yellow (#FFE047) and Neon Blue (#00A8FF) storybook sparkles behind your Anchor Man Goalie, Heater-Shield Knights, Tiny Pony Midfielder, or Hooded Rogues (<= 12 particles in reducedMotion).",
+              "unlockNote": "Unlockable in the Locker Room for 100 SP earned via Passing Triangles (+10 SP) and Rule Quizzes (+25 SP)."
+            },
+            {
+              "id": "ball_sunburst_toon",
+              "name": "Sporting Spirit Trophy Ball",
+              "category": "celebrationBall",
+              "costSp": 175,
+              "proceduralPreset": "ball_sunburst_toon",
+              "description": "Enlarged Toybox Toon soccer ball (r = 1.04) with crossed dark pentagon bands that pops Golden-Yellow (#FFE047) celebratory stars (<= 60 particles) when you score—zero gameplay bonuses.",
+              "unlockNote": "Unlockable offline for 175 SP (within the 200 SP/match cap); zero ads, accounts, or IAP."
+            }
+          ]
+        },
+        "coach_voice_pack": {
+          "packTitle": "Peewee Soccer Stars — Sideline Coach Pack",
+          "clips": [
+            {
+              "id": "COACH_GOALKICK_TIP",
+              "triggerEvent": "WHISTLE_BLOWN",
+              "priority": 2,
+              "script": "Goal Kick! Orange waits behind the yellow Build-Out Line—pass to your Knight!",
+              "visualCue": "Golden-Yellow (#FFE047) dashed Build-Out Line pulses; teammate Knight chip glows 🎯 and Radial Menu shows \"CLAIM\" (never INTERCEPT)."
+            },
+            {
+              "id": "COACH_STEAL_PRAISE",
+              "triggerEvent": "BALL_STOLEN",
+              "priority": 3,
+              "script": "Zip-zap! Awesome clean poke-check steal by your Hooded Rogue!",
+              "visualCue": "HAPPY LED visor holds 1.5s on your Neon Blue (#00A8FF) Hooded Rogue after the stationary poke-check steal (no cell swap)."
+            },
+            {
+              "id": "COACH_TRAIL_SPEECH",
+              "triggerEvent": "BOT_MISTAKE_TRIGGERED",
+              "priority": 3,
+              "script": "Keep your chin up, team! Focus on Passing Triangles and sporting spirit!",
+              "visualCue": "Coach Subtitle Toast + localService===true TTS encourages teamwork; opponent Mercy Rule scales slapstick WHIFF/OVERSHOOT chance while player bots keep 0% mistakes."
+            }
+          ]
+        },
+        "quiz_card": {
+          "cards": [
+            {
+              "quizId": "quiz_corner_keepout_v2",
+              "setPieceType": "CORNER_KICK",
+              "illustrationHeader": "🚩 📐 ⚽",
+              "question": "Corner Kick! How many grid squares away must defending Orange bots stand from the corner ball?",
+              "choices": [
+                "😬 Right on top of the corner flag!",
+                "📏 At least 2 grid squares away!",
+                "🏰 All the way back by the Mascot Castle!"
+              ],
+              "correctIndex": 1,
+              "teachBackLine": "Awesome sporting spirit! Defenders stay 2 grid squares back while the Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A) Anchor Man Goalie can BLOCK inside the 3×3 box!"
+            },
+            {
+              "quizId": "quiz_throwin_direct_v2",
+              "setPieceType": "THROW_IN",
+              "illustrationHeader": "🙌 📏 ⚽",
+              "question": "Sideline Throw-In! What happens if a throw-in rolls straight into the goal without touching any bot?",
+              "choices": [
+                "🎉 It counts for double points!",
+                "🧤 No goal! Another bot must touch it first, or it's a Goal Kick!",
+                "🎈 The Giant Scoreboard Blimp catches the ball!"
+              ],
+              "correctIndex": 1,
+              "teachBackLine": "Great U8 rule mastery! Throw-Ins stay on the ground (20% range, no direct goals), while 2-turn HIGH_KICK arcs fly aloft on Turn 1! Read aloud via local-only Coach TTS (+25 SP 1st try / +10 SP retry)."
+            }
+          ]
+        }
+      }
+    },
+    "glb": {
+      "stage": "COMPILE_GLB_ASSETS",
+      "elapsedMs": 4,
+      "overrideManifest": "public/assetOverrides.json",
+      "assets": [
+        {
+          "overrideKey": "ball_ball_sunburst_toon",
+          "cosmeticId": "ball_sunburst_toon",
+          "file": "public/assets/models/ball_sunburst_toon.glb",
+          "bytes": 25484,
+          "vertices": 659,
+          "triangles": 1096,
+          "sha256": "7799e9cead1ceeb7"
+        },
+        {
+          "overrideKey": "headgear_headgear_blimp_goggles",
+          "cosmeticId": "headgear_blimp_goggles",
+          "file": "public/assets/models/headgear_blimp_goggles.glb",
+          "bytes": 10464,
+          "vertices": 280,
+          "triangles": 232,
+          "sha256": "c7a12d970308b86c"
+        },
+        {
+          "overrideKey": "trail_trail_castle_stars",
+          "cosmeticId": "trail_castle_stars",
+          "file": "public/assets/models/trail_castle_stars.glb",
+          "bytes": 5484,
+          "vertices": 144,
+          "triangles": 48,
+          "sha256": "b5104c673708858c"
+        }
+      ],
+      "totalBytes": 41432
+    },
+    "audio": {
+      "stage": "COMPILE_AUDIO_ASSETS",
+      "elapsedMs": 4,
+      "audioManifest": "public/assets/audio/manifest.json",
+      "clips": [
+        {
+          "voiceId": "COACH_GOALKICK_TIP",
+          "triggerEvent": "WHISTLE_BLOWN",
+          "priority": 2,
+          "script": "Goal Kick! Orange waits behind the yellow Build-Out Line—pass to your Knight!",
+          "file": "public/assets/audio/coach_goalkick_tip.wav",
+          "bytes": 22536,
+          "durationMs": 510,
+          "samples": 11246,
+          "sha256": "9e79a6f578c3a7ae"
+        },
+        {
+          "voiceId": "COACH_STEAL_PRAISE",
+          "triggerEvent": "BALL_STOLEN",
+          "priority": 3,
+          "script": "Zip-zap! Awesome clean poke-check steal by your Hooded Rogue!",
+          "file": "public/assets/audio/coach_steal_praise.wav",
+          "bytes": 18566,
+          "durationMs": 420,
+          "samples": 9261,
+          "sha256": "39dc16a63e85e32d"
+        },
+        {
+          "voiceId": "COACH_TRAIL_SPEECH",
+          "triggerEvent": "BOT_MISTAKE_TRIGGERED",
+          "priority": 3,
+          "script": "Keep your chin up, team! Focus on Passing Triangles and sporting spirit!",
+          "file": "public/assets/audio/coach_trail_speech.wav",
+          "bytes": 31356,
+          "durationMs": 710,
+          "samples": 15656,
+          "sha256": "b42df6f0fb30a307"
+        }
+      ],
+      "totalBytes": 72458
+    },
+    "contentPack": {
+      "stage": "EMIT_CONTENT_PACK",
+      "elapsedMs": 1,
+      "outputFile": "public/content/pipelineContent.json",
+      "bytes": 7762,
+      "sha256": "5baea718dd0b2db1",
+      "counts": {
+        "cosmetics": 3,
+        "campaignBriefs": 1,
+        "coachVoiceClips": 3,
+        "bonusQuizzes": 2
+      }
+    },
+    "qualityGates": {
+      "stage": "QUALITY_GATES_AND_PACKAGE",
+      "skipped": false,
+      "elapsedMs": 25994,
+      "allPassed": true,
+      "gates": [
+        {
+          "id": "lint",
+          "label": "Gate 1: ESLint Pure-Logic & Boundary Check",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 681,
+          "tailLines": [],
+          "error": null
+        },
+        {
+          "id": "test:unit",
+          "label": "Gate 2: Vitest Unit Matrix (26+ Spec Tests)",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 837,
+          "tailLines": [
+            "\u001b[32m✓\u001b[39m tests/unit/systems.test.js \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 28\u001b[2mms\u001b[22m\u001b[39m",
+            "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m",
+            "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m27 passed\u001b[39m\u001b[22m\u001b[90m (27)\u001b[39m",
+            "\u001b[2m   Start at \u001b[22m 11:49:06",
+            "\u001b[2m   Duration \u001b[22m 433ms\u001b[2m (transform 129ms, setup 0ms, collect 409ms, tests 53ms, environment 0ms, prepare 452ms)\u001b[22m"
+          ],
+          "error": null
+        },
+        {
+          "id": "sim:headless",
+          "label": "Gate 3: 100-Turn Headless Soak & Balance Gate",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 14752,
+          "tailLines": [
+            "[CRITIC] Pass Completion | 1-turn PASS=90.5% (2147/2373) | 2-turn PASS=95.0% (321/338) | 2-turn HIGH_KICK=78.4% (76/97)",
+            "[CRITIC] Same-Grid LOW    (seeds 1001-1100) | ROOKIE=84% | VARSITY=73% | ALL_STAR=57%",
+            "[CRITIC] Same-Grid MEDIUM (seeds 1001-1100) | ROOKIE=89% | VARSITY=62% | ALL_STAR=43%",
+            "[CRITIC] Same-Grid HIGH   (seeds 1001-1100) | ROOKIE=94% | VARSITY=54% | ALL_STAR=39%",
+            "[simRunner] All soak, determinism, liveness, non-self-playing, anti-farming, and campaign balance gates PASSED."
+          ],
+          "error": null
+        },
+        {
+          "id": "build",
+          "label": "Gate 4: Vite Production WebGL Bundle",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 880,
+          "tailLines": [
+            "\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  5.41 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   2.00 kB\u001b[22m",
+            "\u001b[2mdist/\u001b[22m\u001b[35massets/index-B4J0gJBx.css  \u001b[39m\u001b[1m\u001b[2m 12.01 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   3.08 kB\u001b[22m",
+            "\u001b[2mdist/\u001b[22m\u001b[36massets/index-r2dtAuJF.js   \u001b[39m\u001b[1m\u001b[2m220.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  65.04 kB\u001b[22m",
+            "\u001b[2mdist/\u001b[22m\u001b[36massets/three-WMIuaeiw.js   \u001b[39m\u001b[1m\u001b[2m470.94 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 121.67 kB\u001b[22m",
+            "\u001b[32m✓ built in 621ms\u001b[39m"
+          ],
+          "error": null
+        },
+        {
+          "id": "test:smoke",
+          "label": "Gate 5: Headless Chrome WebGL + Pipeline Asset Smoke Test",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 7193,
+          "tailLines": [
+            "[PASS] Zero HUD overlap at 1280x720 (top bar & bottom bar)",
+            "[PASS] Stalled Restart Guard & Turn-3 Coach Assist (18 -> 18 -> 17 TURNS LEFT)",
+            "[PASS] Bot Selection, Radial Menu (3 wedges >= 52px), & Round Execution (16 TURNS LEFT)",
+            "[PASS] Coach's Tablet & PGN Replay Scrub (REPLAY • Turn 4 (Half 1) [4/4])",
+            "[PASS] Browser Smoke Test PASSED (10 local requests, 0 errors, 0 404s, 0 external requests)."
+          ],
+          "error": null
+        }
+      ],
+      "itchPackage": {
+        "file": "dist-itch/peewee-soccer-stars-itch.zip",
+        "bytes": 261651,
+        "sha256": "cf9e5c965db6ba97",
+        "elapsedMs": 1651
+      }
+    }
+  },
+  "costComparison": [
+    {
+      "provider": "Local Offline Pipeline (Actual Run)",
+      "model": "deterministic-local-agents + node-compilers",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0,
+      "costPer100RunsUsd": 0
+    },
+    {
+      "provider": "Ollama (Local Self-Hosted GPU)",
+      "model": "qwen2.5:14b / llama3.1:8b",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.004,
+      "costPer100RunsUsd": 0.4
+    },
+    {
+      "provider": "Google Gemini API (Flash)",
+      "model": "gemini-2.5-flash",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.01058,
+      "costPer100RunsUsd": 1.058
+    },
+    {
+      "provider": "Google Gemini API (Pro)",
+      "model": "gemini-2.5-pro",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.138,
+      "costPer100RunsUsd": 13.8
+    },
+    {
+      "provider": "OpenAI API (Mini)",
+      "model": "gpt-4o-mini",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.01058,
+      "costPer100RunsUsd": 1.058
+    },
+    {
+      "provider": "OpenAI API (Flagship)",
+      "model": "gpt-4o",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.1764,
+      "costPer100RunsUsd": 17.64
+    },
+    {
+      "provider": "Anthropic API (Sonnet)",
+      "model": "claude-sonnet-4",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.24156,
+      "costPer100RunsUsd": 24.156
+    }
+  ]
+}

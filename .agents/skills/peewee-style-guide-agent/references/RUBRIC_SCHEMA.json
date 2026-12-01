@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Peewee Soccer Stars Style Guide Agent — Evaluator & Refiner Schemas",
+  "definitions": {
+    "EvaluatorResponse": {
+      "type": "object",
+      "required": ["score", "maxScore", "dimensionScores", "violations", "reason"],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Exact sum of the 5 dimensionScores (strictly non-binary)."
+        },
+        "maxScore": {
+          "type": "integer",
+          "const": 100
+        },
+        "dimensionScores": {
+          "type": "object",
+          "required": [
+            "visualAesthetic",
+            "characterWorldFidelity",
+            "u8RulesAccuracy",
+            "toneErgonomics",
+            "coppaScopeSafety"
+          ],
+          "properties": {
+            "visualAesthetic": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "characterWorldFidelity": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "u8RulesAccuracy": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "toneErgonomics": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "coppaScopeSafety": { "type": "integer", "minimum": 0, "maximum": 20 }
+          }
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ruleId", "dimension", "severity", "deduction", "evidence", "fixGuidance"],
+            "properties": {
+              "ruleId": { "type": "string", "pattern": "^(VIS|CHAR|RULE|TONE|COPPA)-\\d{2}$" },
+              "dimension": {
+                "type": "string",
+                "enum": [
+                  "visualAesthetic",
+                  "characterWorldFidelity",
+                  "u8RulesAccuracy",
+                  "toneErgonomics",
+                  "coppaScopeSafety"
+                ]
+              },
+              "severity": { "type": "string", "enum": ["CRITICAL", "MAJOR", "MINOR"] },
+              "deduction": { "type": "integer", "minimum": 1, "maximum": 20 },
+              "evidence": { "type": "string", "minLength": 3 },
+              "fixGuidance": { "type": "string", "minLength": 5 }
+            }
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Multi-sentence analytical explanation of score, retained strengths, and every deduction."
+        }
+      }
+    },
+    "RefinerResponse": {
+      "type": "object",
+      "required": ["refinerSummary", "revisedArtifact"],
+      "properties": {
+        "refinerSummary": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Concise summary of exact rule IDs repaired without human intervention."
+        },
+        "revisedArtifact": {
+          "type": "object",
+          "description": "Complete revised JSON artifact matching the original scenario schema."
+        }
+      }
+    }
+  }
+}

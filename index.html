@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>The Sporting Spirit! Peewee Soccer Stars! (Beta)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2300A8FF' stroke='%23FFE047' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="canvas-container" aria-label="3D Soccer Pitch"></div>
+
+    <!-- Landscape-locked Mobile Portrait Overlay -->
+    <div id="rotate-overlay" class="overlay hidden" role="alert" aria-live="assertive">
+      <div class="overlay-card rotate-card">
+        <div class="rotate-icon" aria-hidden="true">📱↻</div>
+        <h2>Rotate Your Device!</h2>
+        <p>Turn your phone or tablet sideways to see the whole soccer pitch!</p>
+        <button id="btn-rotate-dismiss" class="btn-chunky btn-cam" type="button" style="margin-top:12px">Play Anyway</button>
+      </div>
+    </div>
+
+    <!-- WebGL Fallback Notice -->
+    <div id="webgl-fallback" class="overlay hidden" role="alert">
+      <div class="overlay-card">
+        <div class="rotate-icon" aria-hidden="true">⚽🛠️</div>
+        <h2>3D Graphics Paused</h2>
+        <p id="webgl-fallback-msg">WebGL is unavailable or lost context on this browser.</p>
+        <button id="btn-webgl-retry" class="btn-chunky btn-blue" type="button">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Top-Level Menu / Mode Picker / Locker Room / Settings -->
+    <div id="menu-layer" class="overlay"></div>
+
+    <!-- In-Match HUD -->
+    <div id="hud-layer" class="hidden">
+      <!-- Minimal Top Bar -->
+      <header id="top-bar" class="top-bar">
+        <div class="team-pill team-blue">
+          <span class="team-dot blue"></span>
+          <span class="team-name">YOU</span>
+          <span id="score-player" class="score-num">0</span>
+        </div>
+        <div class="clock-pill">
+          <span id="half-label" class="half-label">1ST HALF</span>
+          <span id="turns-left" class="turns-num">20 TURNS LEFT</span>
+          <span id="phase-badge" class="phase-badge">PLANNING</span>
+        </div>
+        <div class="team-pill team-orange">
+          <span id="score-opponent" class="score-num">0</span>
+          <span class="team-name">BOTS</span>
+          <span class="team-dot orange"></span>
+        </div>
+        <div class="top-right-controls">
+          <span id="sp-pill" class="sp-pill" title="Spirit Points">✨ <span id="sp-count">0</span> SP</span>
+          <button id="btn-audio-settings" class="btn-icon" type="button" aria-label="Audio & Settings" title="Audio & Settings">🔊</button>
+          <button id="btn-exit-match" class="btn-icon" type="button" aria-label="Menu" title="Main Menu">🏠</button>
+        </div>
+      </header>
+
+      <!-- Drill / Set Piece Banner -->
+      <div id="status-banner" class="status-banner hidden"></div>
+
+      <!-- Coach Subtitle Toast -->
+      <div id="coach-toast" class="coach-toast hidden" role="status" aria-live="polite">
+        <span class="coach-avatar" aria-hidden="true">🧢</span>
+        <span id="coach-toast-text"></span>
+      </div>
+
+      <!-- Non-blocking System Toast (e.g. Save fallback) -->
+      <div id="system-toast" class="system-toast hidden" role="status"></div>
+
+      <!-- Unified Responsive Bottom HUD Bar (prevents overlap across 1280px & narrow screens) -->
+      <div class="bottom-hud-bar">
+        <div class="corner-controls-left">
+          <button id="btn-tablet-toggle" class="btn-chunky btn-tablet" type="button" title="Coach's Tablet (Tab / M)">
+            📋 TABLET
+          </button>
+          <button id="btn-drone-toggle" class="btn-chunky btn-drone hidden" type="button" title="Drone View (V)">
+            🚁 DRONE
+          </button>
+          <button id="btn-camera-toggle" class="btn-chunky btn-cam" type="button" title="Toggle Sideline / First-Person">
+            🎥 VIEW
+          </button>
+        </div>
+
+        <!-- Bot Switch Quick Strip (for child ergonomics in FPS / Sideline) -->
+        <div id="bot-strip" class="bot-strip" aria-label="Your Teammates"></div>
+
+        <!-- Chunky Execute Round Button -->
+        <div class="corner-controls-right">
+          <button id="btn-execute-round" class="btn-chunky btn-execute" type="button" title="Execute Round (Space)">
+            ⚽ EXECUTE ROUND!
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Radial Menu Container -->
+      <div id="radial-menu-root" class="radial-menu-root hidden"></div>
+
+      <!-- Coach's Tablet HUD Overlay -->
+      <div id="tablet-root" class="tablet-root hidden"></div>
+
+      <!-- Coin Toss / Quiz / Halftime / Match End Modals -->
+      <div id="modal-root" class="overlay hidden"></div>
+    </div>
+
+    <!-- Settings Drawer -->
+    <div id="settings-modal" class="overlay hidden"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

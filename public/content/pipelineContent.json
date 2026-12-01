@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "gddVersion": "2.3.2",
+  "generatedBy": "PeeweeSoccerStars-AI-Dev-Pipeline",
+  "provider": "local",
+  "model": "gdd-rule-engine-v2.3.2",
+  "humanInterventions": 0,
+  "generatedAt": "2026-11-29T16:49:05.078Z",
+  "rubricSummary": {
+    "campaign_brief": {
+      "initialScore": 20,
+      "finalScore": 100,
+      "rounds": 2,
+      "trajectory": [
+        20,
+        80,
+        100
+      ]
+    },
+    "cosmetic_bundle": {
+      "initialScore": 28,
+      "finalScore": 100,
+      "rounds": 2,
+      "trajectory": [
+        28,
+        82,
+        100
+      ]
+    },
+    "coach_voice_pack": {
+      "initialScore": 6,
+      "finalScore": 100,
+      "rounds": 2,
+      "trajectory": [
+        6,
+        88,
+        100
+      ]
+    },
+    "quiz_card": {
+      "initialScore": 42,
+      "finalScore": 100,
+      "rounds": 2,
+      "trajectory": [
+        42,
+        90,
+        100
+      ]
+    }
+  },
+  "cosmeticsBundleName": "Toybox Blimp & Castle Spirit Pack",
+  "cosmetics": [
+    {
+      "id": "headgear_blimp_goggles",
+      "category": "headgear",
+      "name": "Scoreboard Blimp Pilot Goggles",
+      "cost": 125,
+      "preset": "goggles_blimp",
+      "isDefault": false,
+      "source": "AI_PIPELINE",
+      "description": "Chunky Toybox Toon brass goggles styled after the North Giant Scoreboard Blimp, framing your bot's LED face visor (HAPPY/SURPRISE/WHIFF/GOAL) in Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A). 100% cosmetic-only.",
+      "unlockNote": "Unlockable in the 4-role Locker Room for 125 SP (saved locally in sportingSpiritSave_v1).",
+      "glbOverrideKey": "headgear_headgear_blimp_goggles",
+      "glbPath": "./assets/models/headgear_blimp_goggles.glb"
+    },
+    {
+      "id": "trail_castle_stars",
+      "category": "trail",
+      "name": "Mascot Castle Star-Spark Trail",
+      "cost": 100,
+      "preset": "particles_castle_stars",
+      "isDefault": false,
+      "source": "AI_PIPELINE",
+      "description": "Bright 3-step cel-shaded hover-thruster trail emitting Golden-Yellow (#FFE047) and Neon Blue (#00A8FF) storybook sparkles behind your Anchor Man Goalie, Heater-Shield Knights, Tiny Pony Midfielder, or Hooded Rogues (<= 12 particles in reducedMotion).",
+      "unlockNote": "Unlockable in the Locker Room for 100 SP earned via Passing Triangles (+10 SP) and Rule Quizzes (+25 SP).",
+      "glbOverrideKey": "trail_trail_castle_stars",
+      "glbPath": "./assets/models/trail_castle_stars.glb"
+    },
+    {
+      "id": "ball_sunburst_toon",
+      "category": "celebrationBall",
+      "name": "Sporting Spirit Trophy Ball",
+      "cost": 175,
+      "preset": "ball_sunburst_toon",
+      "isDefault": false,
+      "source": "AI_PIPELINE",
+      "description": "Enlarged Toybox Toon soccer ball (r = 1.04) with crossed dark pentagon bands that pops Golden-Yellow (#FFE047) celebratory stars (<= 60 particles) when you score—zero gameplay bonuses.",
+      "unlockNote": "Unlockable offline for 175 SP (within the 200 SP/match cap); zero ads, accounts, or IAP.",
+      "glbOverrideKey": "ball_ball_sunburst_toon",
+      "glbPath": "./assets/models/ball_sunburst_toon.glb"
+    }
+  ],
+  "campaignBriefs": {
+    "4": {
+      "matchNumber": 4,
+      "matchTitle": "Match 4: Blimp Stadium Cup (Varsity League — 18×11 MEDIUM Grid, 22 Turns/Half)",
+      "visualDirection": "Bright 3-step cel-shaded Toybox Toon (MeshToonMaterial) arena under a sunny #6ECBFF sky: Player's Neon Blue (#00A8FF) squad defends the South Mascot Castle while Opponent's Fiery Orange (#FF6B1A) squad defends under the North Giant Scoreboard Blimp. Features authentic U8 markings—solid white Halfway Line, 3×3 Penalty/Goalie Box, 1-cell Goal Area, Corner Arcs, and Golden-Yellow (#FFE047) dashed Build-Out Lines at x = 6 and x = 12 (zero Penalty Spot or Arc).",
+      "rosterSpotlight": "Your 6v6 1-2-1-2 Toybox Knights & Rogues squad takes the pitch: the Armored Anchor Man Goalie (⚓ GK), Plumed Heater-Shield Knights (🛡️ DL/DR), the adorable Chunky Tiny Pony Midfielder (🐴 MID), and agile Hooded Rogues (🗡️ FL/FR) winning the ball with friendly stationary poke-check steals.",
+      "cameraAndControls": "Turn-based PLANNING -> RESOLUTION_3A_BALL -> RESOLUTION_3B_BOTS in First-Person On-Pitch Mode with the Coach's Drone View Toggle, tilt-to-peek Coach's Tablet, and 8-way compass pad. Use the Radial Menu \"CLAIM\" wedge (never labeled INTERCEPT), launch 2-turn HIGH_KICK arcs, and watch animated LED visors (HAPPY, SURPRISE, WHIFF, GOAL)!",
+      "featureCallout": "100% offline single-player match (localStorage sportingSpiritSave_v1 only, zero accounts, zero online leaderboards). Draws are legal and good teamwork banks up to 200 Spirit Points (SP)!",
+      "rubricScore": 100
+    }
+  },
+  "coachVoicePackTitle": "Peewee Soccer Stars — Sideline Coach Pack",
+  "coachVoiceClips": {
+    "COACH_GOALKICK_TIP": {
+      "id": "COACH_GOALKICK_TIP",
+      "triggerEvent": "WHISTLE_BLOWN",
+      "priority": 2,
+      "script": "Goal Kick! Orange waits behind the yellow Build-Out Line—pass to your Knight!",
+      "visualCue": "Golden-Yellow (#FFE047) dashed Build-Out Line pulses; teammate Knight chip glows 🎯 and Radial Menu shows \"CLAIM\" (never INTERCEPT).",
+      "audioFile": "./assets/audio/coach_goalkick_tip.wav"
+    },
+    "COACH_STEAL_PRAISE": {
+      "id": "COACH_STEAL_PRAISE",
+      "triggerEvent": "BALL_STOLEN",
+      "priority": 3,
+      "script": "Zip-zap! Awesome clean poke-check steal by your Hooded Rogue!",
+      "visualCue": "HAPPY LED visor holds 1.5s on your Neon Blue (#00A8FF) Hooded Rogue after the stationary poke-check steal (no cell swap).",
+      "audioFile": "./assets/audio/coach_steal_praise.wav"
+    },
+    "COACH_TRAIL_SPEECH": {
+      "id": "COACH_TRAIL_SPEECH",
+      "triggerEvent": "BOT_MISTAKE_TRIGGERED",
+      "priority": 3,
+      "script": "Keep your chin up, team! Focus on Passing Triangles and sporting spirit!",
+      "visualCue": "Coach Subtitle Toast + localService===true TTS encourages teamwork; opponent Mercy Rule scales slapstick WHIFF/OVERSHOOT chance while player bots keep 0% mistakes.",
+      "audioFile": "./assets/audio/coach_trail_speech.wav"
+    }
+  },
+  "bonusQuizzes": {
+    "CORNER_KICK": {
+      "quizId": "quiz_corner_keepout_v2",
+      "setPieceType": "CORNER_KICK",
+      "illustrationHeader": "🚩 📐 ⚽",
+      "question": "Corner Kick! How many grid squares away must defending Orange bots stand from the corner ball?",
+      "choices": [
+        "😬 Right on top of the corner flag!",
+        "📏 At least 2 grid squares away!",
+        "🏰 All the way back by the Mascot Castle!"
+      ],
+      "correctIndex": 1,
+      "teachBackLine": "Awesome sporting spirit! Defenders stay 2 grid squares back while the Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A) Anchor Man Goalie can BLOCK inside the 3×3 box!"
+    },
+    "THROW_IN": {
+      "quizId": "quiz_throwin_direct_v2",
+      "setPieceType": "THROW_IN",
+      "illustrationHeader": "🙌 📏 ⚽",
+      "question": "Sideline Throw-In! What happens if a throw-in rolls straight into the goal without touching any bot?",
+      "choices": [
+        "🎉 It counts for double points!",
+        "🧤 No goal! Another bot must touch it first, or it's a Goal Kick!",
+        "🎈 The Giant Scoreboard Blimp catches the ball!"
+      ],
+      "correctIndex": 1,
+      "teachBackLine": "Great U8 rule mastery! Throw-Ins stay on the ground (20% range, no direct goals), while 2-turn HIGH_KICK arcs fly aloft on Turn 1! Read aloud via local-only Coach TTS (+25 SP 1st try / +10 SP retry)."
+    }
+  },
+  "assetsManifest": {
+    "glbOverridesFile": "./assetOverrides.json",
+    "audioManifestFile": "./assets/audio/manifest.json",
+    "glbCount": 3,
+    "wavCount": 3
+  }
+}

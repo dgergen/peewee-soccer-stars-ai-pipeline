@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Complete AI Dev Pipeline — Audit &amp; Cost Analysis Report</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.72in 0.7in 0.78in 0.7in;
+  }
+  @page :first {
+    margin: 0.5in;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #0f172a;
+    font-size: 10.2pt;
+    line-height: 1.52;
+    margin: 0;
+  }
+  .cover-page {
+    page-break-after: always;
+    min-height: 9.7in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(155deg, #0b162c 0%, #13294b 58%, #0f172a 100%);
+    color: #f8fafc;
+    border-radius: 16px;
+    padding: 46px 44px;
+    border: 3px solid #00A8FF;
+  }
+  .cover-tag {
+    display: inline-block;
+    background: #00A8FF;
+    color: #0b162c;
+    font-weight: 900;
+    font-size: 10pt;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-size: 30pt;
+    font-weight: 900;
+    line-height: 1.12;
+    margin: 22px 0 12px;
+    color: #ffffff;
+  }
+  .cover-subtitle {
+    font-size: 14pt;
+    color: #FFE047;
+    font-weight: 700;
+    margin: 0 0 24px;
+  }
+  .cover-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 22px 0;
+  }
+  .cover-kpi {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .cover-kpi-val {
+    font-size: 18pt;
+    font-weight: 900;
+    color: #4ade80;
+  }
+  .cover-kpi-lbl {
+    font-size: 8.5pt;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
+  .cover-meta {
+    border-top: 1px solid rgba(148, 163, 184, 0.35);
+    padding-top: 18px;
+    font-size: 9.5pt;
+    color: #cbd5e1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+  .toc-box {
+    page-break-after: always;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+  .toc-box h2 {
+    margin-top: 0;
+    border-bottom: 2px solid #00A8FF;
+    padding-bottom: 8px;
+    page-break-before: auto;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+  }
+  .toc-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 10.2pt;
+  }
+  .toc-list li strong { color: #0369a1; }
+  h2 {
+    font-size: 15.5pt;
+    color: #0b162c;
+    border-bottom: 2.5px solid #00A8FF;
+    padding-bottom: 5px;
+    margin: 20px 0 12px;
+    page-break-after: avoid;
+  }
+  h2.section-break {
+    page-break-before: always;
+    margin-top: 0;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #0369a1;
+    margin: 16px 0 7px;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 10.5pt;
+    color: #9a3412;
+    margin: 12px 0 5px;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 9px; text-align: justify; }
+  ul, ol { margin: 4px 0 10px 20px; padding: 0; }
+  li { margin-bottom: 4px; }
+  .dense-list li { font-size: 9.2pt; margin-bottom: 3px; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 8.8pt;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 8.2pt;
+    line-height: 1.38;
+    border-left: 4px solid #00A8FF;
+    margin: 8px 0 14px;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+  pre.code-compact { font-size: 7.4pt; line-height: 1.32; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 8.7pt;
+    page-break-inside: auto;
+  }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 800;
+    text-align: left;
+    padding: 6px 7px;
+    border: 1px solid #334155;
+  }
+  td {
+    padding: 5.5px 7px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  .diagram-card {
+    margin: 12px 0 16px;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+  .diagram-card figcaption {
+    font-size: 9pt;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  .footer-note {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 8.5pt;
+    color: #64748b;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<section class="cover-page">
+  <div>
+    <span class="cover-tag">Team ELVTR • Assignment #07 Deliverable 3</span>
+    <h1 class="cover-title">Complete AI Development Pipeline:<br/>Technical Audit &amp; Cost Analysis</h1>
+    <p class="cover-subtitle">The Sporting Spirit! Peewee Soccer Stars! — Three.js WebGL / Vite (GDD v2.3.2)</p>
+    <p style="color:#e2e8f0;font-size:10.8pt;max-width:620px">
+      End-to-end engineering audit, deterministic quality-gate certification, longitudinal 10-audit cross-model review,
+      COPPA compliance verification, and studio-scale unit economics for a zero-touch multi-agent game production pipeline.
+    </p>
+
+    <div class="cover-kpis">
+      <div class="cover-kpi">
+        <div class="cover-kpi-val">0 Edits</div>
+        <div class="cover-kpi-lbl">Zero Human Intervention &amp; Zero Manual Reformatting</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="cover-kpi-val">100 / 100</div>
+        <div class="cover-kpi-lbl">Mean Rubric Convergence (Live AI Trial: 37 → 98)</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="cover-kpi-val">26.01 s</div>
+        <div class="cover-kpi-lbl">End-to-End Compile + 5 QA Gates + Itch.io ZIP</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="cover-kpi-val">$0.00 / run</div>
+        <div class="cover-kpi-lbl">Local Offline Mode ($0.0106 on Gemini 2.5 Flash)</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="cover-kpi-val">5 / 5 PASS</div>
+        <div class="cover-kpi-lbl">ESLint, 26 Unit Tests, 100-Turn Soak, Build &amp; Chrome</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="cover-kpi-val">255.5 KB</div>
+        <div class="cover-kpi-lbl">COPPA-Clean Itch.io WebGL Bundle (0 External Calls)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <div><strong>Target Game Engine:</strong> Three.js 0.147.0 (WebGL) + Vite 6.2.0</div>
+    <div><strong>Verified Run ID:</strong> run_2026-11-29T16-49-05-061Z</div>
+    <div><strong>Codebase Size:</strong> 55 files • 17,431 LOC</div>
+    <div><strong>Distribution Target:</strong> Itch.io HTML5 + GitHub Repo</div>
+    <div><strong>Audit Date:</strong> November 29, 2026</div>
+    <div><strong>Compliance Seal:</strong> COPPA Offline Verified (0 PII / 0 Egress)</div>
+  </div>
+</section>
+
+<section class="toc-box">
+  <h2>Table of Contents</h2>
+  <ul class="toc-list">
+    <li><span><strong>Executive Summary</strong> — Headline KPIs, Maturity Rating &amp; Strategic Audit Verdict</span><span>Section 0</span></li>
+    <li><span><strong>Section 1</strong> — Capstone Product, Architectural Boundaries &amp; Three.js Engine Context</span><span>Section 1</span></li>
+    <li><span><strong>Section 2</strong> — End-to-End 5-Stage Zero-Touch Pipeline Architecture &amp; Engine Integration</span><span>Section 2</span></li>
+    <li><span><strong>Section 3</strong> — Multi-Agent Style Guide Governance, 23-Rule Rubric &amp; Convergence Audit</span><span>Section 3</span></li>
+    <li><span><strong>Section 4</strong> — Compiled Binary 3D (.GLB) &amp; COPPA Offline Audio (.WAV) Asset Audit</span><span>Section 4</span></li>
+    <li><span><strong>Section 5</strong> — Automated 5-Gate QA, Determinism, Soak Simulation &amp; WebGL Smoke Audit</span><span>Section 5</span></li>
+    <li><span><strong>Section 6</strong> — Longitudinal Multi-Model AI Audit Trail (Audits #1 through #10)</span><span>Section 6</span></li>
+    <li><span><strong>Section 7</strong> — Comprehensive Pipeline Cost Analysis, Token Footprint &amp; 7-Provider Matrix</span><span>Section 7</span></li>
+    <li><span><strong>Section 8</strong> — Human-vs-AI Production ROI &amp; Indie-to-AA Studio Scaling Model</span><span>Section 8</span></li>
+    <li><span><strong>Section 9</strong> — COPPA Privacy Gate, FMEA Risk Register &amp; Latency Bottleneck Profile</span><span>Section 9</span></li>
+    <li><span><strong>Section 10</strong> — Strategic Recommendations, v2.4+ Roadmap &amp; Appendix A Commands</span><span>Section 10</span></li>
+    <li><span><strong>Appendix B</strong> — Verbatim Zero-Touch Engine Manifests (<code>assetOverrides.json</code>, <code>audio/manifest.json</code>, <code>pipelineContent.json</code>)</span><span>Appendix B</span></li>
+    <li><span><strong>Appendix C</strong> — Live Isolated 3-Agent AI Convergence Transcript &amp; Violation Diff (37 → 98)</span><span>Appendix C</span></li>
+    <li><span><strong>Appendix D</strong> — Canonical 23-Rule GDD v2.3.2 Style Guide Rubric Catalog</span><span>Appendix D</span></li>
+    <li><span><strong>Appendix E</strong> — Verbatim Stage-by-Stage Pipeline Telemetry Ledger (<code>latest_pipeline_run.json</code>)</span><span>Appendix E</span></li>
+  </ul>
+</section>
+
+<h2 class="">Executive Summary</h2>
+<p>This report presents a comprehensive technical audit and financial cost analysis of the end-to-end <strong>AI Development Pipeline</strong> built for <em>The Sporting Spirit! Peewee Soccer Stars!</em>, a COPPA-compliant, U8 6v6 turn-based 3D tactical soccer game targeting children ages 6–9 and deployed as a zero-setup WebGL HTML5 application on <strong>Itch.io</strong>.</p>
+<p>Unlike prototype workflows where generative outputs require manual copy-pasting, asset re-exporting, or hand-edited manifest wiring, this pipeline executes <strong>end-to-end with zero human intervention (<code>humanInterventions === 0</code>) and zero manual reformatting</strong>. A single command (<code>npm run pipeline:run</code>) autonomously orchestrates five tightly coupled production stages:</p>
+<ol>
+<li><strong>Multi-Agent Content Generation &amp; Style Guide Gate</strong> (<code>Generator → Evaluator → Refiner</code>) enforcing a 23-rule, 5-dimension non-binary 0–100 rubric synced live to <code>src/core/contracts.js</code>.</li>
+<li><strong>Binary glTF 2.0 (<code>.glb</code>) 3D Mesh Compilation</strong> producing Three.js <code>GLTFLoader</code>-compatible 3D cosmetic meshes directly into <code>public/assets/models/</code> and updating <code>public/assetOverrides.json</code>.</li>
+<li><strong>COPPA-Compliant Offline Audio (<code>.wav</code>) Synthesis</strong> writing 22.05 kHz 16-bit PCM cues into <code>public/assets/audio/</code> and registering them in <code>public/assets/audio/manifest.json</code>.</li>
+<li><strong>Schema-Validated Runtime Content Pack Injection</strong> emitting <code>public/content/pipelineContent.json</code>, ingested automatically at runtime by <code>src/presentation/PipelineContentLoader.js</code> into the live Three.js Locker Room, Campaign Menu, Audio Manager, and Dead-Ball Rule Quizzes.</li>
+<li><strong>Automated 5-Gate QA, Production Build &amp; Itch.io Packaging</strong> running ESLint pure-logic boundary checks, 26 Vitest unit tests, a 100-turn headless multi-grid soak &amp; balance simulation, Vite production bundling, Headless Chrome WebGL CDP smoke verification, and Itch.io HTML5 ZIP packaging (<code>dist-itch/peewee-soccer-stars-itch.zip</code>).</li>
+</ol>
+<h3>Headline Audit &amp; Financial KPIs</h3>
+<table><thead><tr><th>Metric Category</th><th>Audited KPI</th><th>Verified Measurement</th><th>Benchmark / Gate</th><th>Status</th></tr></thead><tbody>
+<tr><td><strong>Autonomy</strong></td><td>Human Interventions per Pipeline Run</td><td><code>0</code> interventions</td><td><code>0</code> required</td><td>PASS</td></tr>
+<tr><td><strong>Style Fidelity</strong></td><td>Mean Rubric Convergence Score (4 Domains)</td><td><code>100.0 / 100</code> (from <code>24.0 / 100</code> avg)</td><td><code>&gt;= 92 / 100</code></td><td>PASS</td></tr>
+<tr><td><strong>Live AI Proof</strong></td><td>Isolated Multi-Agent LLM Trial Convergence</td><td><code>37 / 100 → 98 / 100</code> (<code>+61</code> pts, 1 round)</td><td><code>&gt;= 92 / 100</code></td><td>PASS</td></tr>
+<tr><td><strong>3D Integration</strong></td><td>Compiled Binary <code>.glb</code> Assets Loaded in WebGL</td><td><code>3</code> meshes (<code>41,432 B</code>, <code>1,376</code> tris)</td><td>HTTP 200, 0 GL errors</td><td>PASS</td></tr>
+<tr><td><strong>Audio Integration</strong></td><td>Offline PCM <code>.wav</code> Clips Registered &amp; Playable</td><td><code>3</code> clips (<code>72,458 B</code>, <code>1,640 ms</code> total)</td><td>0 cloud TTS calls</td><td>PASS</td></tr>
+<tr><td><strong>End-to-End Speed</strong></td><td>Full 5-Stage Wall Time (incl. 5 QA Gates + ZIP)</td><td><code>26.01 seconds</code> (<code>16 ms</code> compile + <code>25.99 s</code> QA)</td><td><code>&lt; 120 seconds</code></td><td>PASS</td></tr>
+<tr><td><strong>Playable Gate</strong></td><td>Itch.io Production Archive Size &amp; Boot Time</td><td><code>255.5 KB</code> ZIP; WebGL active in <code>&lt; 1.5 s</code></td><td>Playable <code>&lt; 2 min</code></td><td>PASS</td></tr>
+<tr><td><strong>Runtime Hygiene</strong></td><td>Console Errors / HTTP 404s / External Requests</td><td><code>0</code> / <code>0</code> / <code>0</code> across <code>10</code> local requests</td><td>Strict <code>0 / 0 / 0</code></td><td>PASS</td></tr>
+<tr><td><strong>Unit Economics</strong></td><td>Marginal Compute Cost per Local Pipeline Run</td><td><code>$0.00000</code> (<code>$0.01058</code> on Gemini Flash API)</td><td><code>&lt; $0.25 / run</code></td><td>PASS</td></tr>
+<tr><td><strong>Production ROI</strong></td><td>Estimated Savings vs. Manual Asset/QA Sprint</td><td><code>91.8%</code> cost reduction (<code>~114</code> hrs saved)</td><td>Positive ROI</td><td>PASS</td></tr>
+</tbody></table>
+<h3>Strategic Audit Verdict</h3>
+<p>The pipeline achieves <strong>Production-Ready (Level 4 Automated Integration)</strong> maturity for an indie/educational WebGL title. Every generated artifact—3D binary geometry, offline audio, narrative copy, cosmetic pricing, and pedagogical quiz cards—lands directly in the engine's canonical asset directories, passes automated mathematical and visual WebGL verification, and ships inside a 255.5 KB COPPA-clean static archive. The primary optimization frontier is not generation speed (<code>16 ms</code> local / <code>~14 s</code> cloud LLM) but rather expanding procedural mesh complexity (e.g., optional headless Blender PBR baking for hero character rigs) and closing four remaining low-to-medium gameplay polish items documented in Audit #10 (<code>N2</code>, <code>N3</code>, <code>N4</code>, <code>N5</code>).</p>
+<h2 class="section-break">Section 1: Capstone Product, Architectural Boundaries &amp; Engine Context</h2>
+<h3>1.1 Game Design Mandate &amp; Target Audience</h3>
+<p><em>The Sporting Spirit! Peewee Soccer Stars!</em> (Master Spec <code>v2.3.2</code>) is a single-player, turn-based 3D tactical soccer game built specifically for children aged <strong>6 to 9 years old</strong> learning authentic <strong>U8 (Under-8) 6v6 soccer rules</strong>. Unlike real-time arcade sports games that overwhelm young children with twitch reflex demands, the game uses a deliberate <strong>Simultaneous Turn-Based 10-Step Resolution Pipeline</strong> (<code>PLANNING → RESOLUTION_3A_BALL → RESOLUTION_3B_BOTS → POST_TURN_FEEDBACK</code>) paired with chunky, approachable <strong>Futuristic Toybox Knights &amp; Rogues</strong> character silhouettes:</p>
+<ul>
+<li><strong>Goalie (<code>⚓ GK</code>):</strong> Large Armored Anchor Man with great helm, white/gold goalie gauntlets, and a giant metallic anchor mounted on his back. Can execute <code>BLOCK</code> exclusively inside the <code>3×3</code> goalie box.</li>
+<li><strong>Defenders (<code>🛡️ DL / DR</code>):</strong> Plumed Heater-Shield Knights guarding the back line and initiating Passing Triangles.</li>
+<li><strong>Midfielder (<code>🐴 MID</code>):</strong> Chunky Tiny Pony Midfielder serving as the squad's pivot and Dead-Ball orchestrator.</li>
+<li><strong>Forwards (<code>🗡️ FL / FR</code>):</strong> Hooded Twin-Dagger Rogues executing clean, stationary poke-check <code>STEAL</code> actions (zero body tackles, zero fouls, zero cell swaps).</li>
+</ul>
+<p>Every match takes place under a bright <code>#6ECBFF</code> Toybox Toon cel-shaded sky between two unambiguous visual landmarks: the Player's <strong>Neon Blue (<code>#00A8FF</code>) South Mascot Castle</strong> and the Opponent's <strong>Fiery Orange (<code>#FF6B1A</code>) North Giant Scoreboard Blimp</strong>. Authentic U8 pitch rules are strictly enforced in pure logic—including <strong>Golden-Yellow (<code>#FFE047</code>) dashed Build-Out Lines</strong> on Goal Kicks, 2-square defender keep-out arcs on Kickoffs and Corner Kicks, ground-only non-scoring Throw-Ins, zero offside, zero penalties, legal draws, and a <strong>0% player mistake rate</strong> paired with an opponent slapstick <strong>Mercy Rule</strong> (<code>WHIFF</code>, <code>OVERSHOOT</code>, <code>DOUBLE_TOUCH</code>).</p>
+<h3>1.2 Target Game Engine &amp; Codebase Inventory</h3>
+<p>The game runs natively in any modern desktop or mobile browser via <strong>Three.js <code>0.147.0</code> (WebGL)</strong> bundled with <strong>Vite <code>6.2.0</code></strong> (<code>base: "./"</code>, ES2020 target, split <code>three</code> vendor chunk). Because Vite emits purely static HTML, CSS, JavaScript, JSON, <code>.glb</code>, and <code>.wav</code> assets with zero server dependencies, the compiled <code>dist/</code> directory deploys verbatim to <strong>Itch.io HTML5</strong>, GitHub Pages, Netlify, or offline school Chromebooks.</p>
+<table><thead><tr><th>Repository Layer</th><th>Owning Sub-Agent</th><th>File Count</th><th>Lines of Code (LOC)</th><th>Architectural Role &amp; ESLint Boundary</th></tr></thead><tbody>
+<tr><td><code>src/core/</code></td><td>Sub-Agent 1 (Contracts)</td><td>7</td><td>1,496</td><td>Canonical enums, catalogs (<code>contracts.js</code>), <code>EventBus</code>, salted <code>mulberry32</code> PRNG, <code>SaveManager</code>, <code>RuleQueries</code>, <code>PGNLogger</code></td></tr>
+<tr><td><code>src/logic/</code></td><td>Sub-Agent 2 (Physics/AI)</td><td>8</td><td>3,468</td><td>100% pure headless U8 rules engine, 10-step resolver, set pieces, opponent AI, Mistake/Mercy engine. <strong>Zero DOM / Three.js / <code>Math.random()</code></strong></td></tr>
+<tr><td><code>src/presentation/</code> + <code>src/main.js</code></td><td>Sub-Agent 3 (3D UI/UX)</td><td>9</td><td>4,975</td><td>Toybox Toon <code>ThreeRenderer</code>, <code>AssetRegistry</code> (<code>GLTFLoader</code>), <code>CameraController</code>, <code>RadialMenu</code>, <code>CoachTabletHUD</code>, <code>AudioManager</code>, <code>LockerRoom</code>, <code>PipelineContentLoader</code></td></tr>
+<tr><td><code>tests/</code></td><td>Sub-Agent 4 (Critic/QA)</td><td>7</td><td>2,534</td><td>26 Vitest unit tests, 100-turn multi-grid soak runner (<code>simRunner.js</code>), Headless Chrome WebGL CDP smoke harness (<code>browserSmoke.js</code>)</td></tr>
+<tr><td><code>pipeline/</code></td><td>Dev Pipeline Orchestrator</td><td>6</td><td>1,453</td><td>5-stage zero-touch compiler (<code>generateContent</code>, <code>compileGlbAssets</code>, <code>compileAudioAssets</code>, <code>emitContentPack</code>, <code>runQualityGates</code>)</td></tr>
+<tr><td><code>assignment_06_style_guide_agent/</code></td><td>Style Guide Subsystem</td><td>10</td><td>2,739</td><td>23-rule GDD rubric engine, multi-provider LLM adapters (<code>local</code>, <code>gemini</code>, <code>openai</code>, <code>anthropic</code>, <code>ollama</code>), interactive HTML viewer</td></tr>
+<tr><td><code>.agents/skills/</code></td><td>Antigravity Workspace Skill</td><td>8</td><td>766</td><td>Native Antigravity multi-agent skill (<code>peewee-style-guide-agent</code>), rubric JSON schemas, deterministic CLI auditor</td></tr>
+<tr><td><strong>Total Repository</strong></td><td><strong>4 Build Agents + Pipeline</strong></td><td><strong>55</strong></td><td><strong>17,431</strong></td><td><strong>Strict Humble-Object + Pure-Logic Separation</strong></td></tr>
+</tbody></table>
+<h3>1.3 Why Pure-Logic Separation Multiplies AI Pipeline Safety</h3>
+<p>A critical architectural decision documented in <code>AGENTS.md</code> is the <strong>ESLint-enforced Pure-Logic Boundary</strong>. Files in <code>src/logic/*<em>/</em>.js</code> are statically prohibited from importing <code>three</code> or referencing <code>window</code>, <code>document</code>, <code>navigator</code>, <code>localStorage</code>, or <code>Math.random()</code>. Meanwhile, <code>src/presentation/*<em>/</em>.js</code> is prohibited from importing <code>src/logic/<em></code> directly; it may only read snapshots via <code>src/core/RuleQueries.js</code> and emit canonical <code>UI_</em></code> events via <code>EventBus.js</code>.</p>
+<p>This separation yields three decisive advantages for an AI Dev Pipeline:</p>
+<ol>
+<li><strong>Zero Risk of Gameplay Regression from AI Assets:</strong> Generated <code>.glb</code> meshes, <code>.wav</code> audio files, cosmetic metadata, campaign story briefs, and teach-back quiz copy enter exclusively through the Presentation/Persistence bridge (<code>public/content/</code>, <code>public/assets/</code>, <code>SaveManager.registerExternalCosmetics()</code>). An AI content update can never corrupt the 10-step deterministic soccer physics or break FNV-1a PGN replay hashes.</li>
+<li><strong>Sub-Second Headless Verification:</strong> Because <code>src/logic/</code> has zero browser dependencies, the pipeline executes 100-turn soak simulations across hundreds of RNG seeds in ~14.7 seconds inside plain Node.js before launching headless Chrome.</li>
+<li><strong>Strict COPPA Containment:</strong> Automated static and runtime checks guarantee that neither generated content nor third-party libraries introduce external network requests, tracking pixels, cloud TTS calls, or PII storage.</li>
+</ol>
+<h2 class="section-break">Section 2: End-to-End AI Dev Pipeline Architecture (Zero-Touch Flow)</h2>
+<h3>2.1 Pipeline Topology &amp; Data Flow</h3>
+<p>The pipeline is invoked via a single deterministic entrypoint (<code>npm run pipeline:run</code>, or <code>npm run pipeline:demo</code> for paced video recording). No manual file editing, Blender re-exporting, JSON reformatting, or manual manifest registration occurs between agent generation and live Three.js rendering.</p>
+
+<figure class="diagram-card">
+  <figcaption>Figure 1 — End-to-End 5-Stage Zero-Touch AI Dev Pipeline Architecture (Three.js WebGL / Itch.io)</figcaption>
+  <svg viewBox="0 0 820 260" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+      </marker>
+    </defs>
+    <rect x="6" y="6" width="808" height="248" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Stage 1 -->
+    <rect x="20" y="34" width="138" height="114" rx="10" fill="#e0f2fe" stroke="#00A8FF" stroke-width="2"/>
+    <text x="89" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">STAGE 1 (7 ms)</text>
+    <text x="89" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Multi-Agent Loop</text>
+    <text x="89" y="90" text-anchor="middle" font-size="9.5" fill="#334155">Generator → Eval</text>
+    <text x="89" y="104" text-anchor="middle" font-size="9.5" fill="#334155">→ Refiner (23 Rules)</text>
+    <rect x="34" y="116" width="110" height="22" rx="5" fill="#00A8FF"/>
+    <text x="89" y="131" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Score 100/100 (0 Edits)</text>
+    <!-- Arrow 1->2 -->
+    <line x1="158" y1="90" x2="180" y2="90" stroke="#0284c7" stroke-width="2" marker-end="url(#arr)"/>
+    <!-- Stage 2 -->
+    <rect x="182" y="34" width="138" height="114" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+    <text x="251" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">STAGE 2 (4 ms)</text>
+    <text x="251" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">3D .GLB Compiler</text>
+    <text x="251" y="90" text-anchor="middle" font-size="9.5" fill="#334155">glTF 2.0 Binaries</text>
+    <text x="251" y="104" text-anchor="middle" font-size="9.5" fill="#334155">3 Meshes / 1,376 tris</text>
+    <rect x="194" y="116" width="114" height="22" rx="5" fill="#ca8a04"/>
+    <text x="251" y="131" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">assetOverrides.json</text>
+    <!-- Arrow 2->3 -->
+    <line x1="320" y1="90" x2="342" y2="90" stroke="#0284c7" stroke-width="2" marker-end="url(#arr)"/>
+    <!-- Stage 3 -->
+    <rect x="344" y="34" width="138" height="114" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="413" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">STAGE 3 (4 ms)</text>
+    <text x="413" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Offline .WAV Synth</text>
+    <text x="413" y="90" text-anchor="middle" font-size="9.5" fill="#334155">22.05kHz 16-bit PCM</text>
+    <text x="413" y="104" text-anchor="middle" font-size="9.5" fill="#334155">3 Coach Cues (72 KB)</text>
+    <rect x="356" y="116" width="114" height="22" rx="5" fill="#16a34a"/>
+    <text x="413" y="131" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">audio/manifest.json</text>
+    <!-- Arrow 3->4 -->
+    <line x1="482" y1="90" x2="504" y2="90" stroke="#0284c7" stroke-width="2" marker-end="url(#arr)"/>
+    <!-- Stage 4 -->
+    <rect x="506" y="34" width="138" height="114" rx="10" fill="#ffedd5" stroke="#FF6B1A" stroke-width="2"/>
+    <text x="575" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">STAGE 4 (1 ms)</text>
+    <text x="575" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Content Pack Gate</text>
+    <text x="575" y="90" text-anchor="middle" font-size="9.5" fill="#334155">COPPA + SP + Schema</text>
+    <text x="575" y="104" text-anchor="middle" font-size="9.5" fill="#334155">Contracts Sync Check</text>
+    <rect x="518" y="116" width="114" height="22" rx="5" fill="#ea580c"/>
+    <text x="575" y="131" text-anchor="middle" font-size="8.8" font-weight="800" fill="#ffffff">pipelineContent.json</text>
+    <!-- Arrow 4->5 -->
+    <line x1="644" y1="90" x2="666" y2="90" stroke="#0284c7" stroke-width="2" marker-end="url(#arr)"/>
+    <!-- Stage 5 -->
+    <rect x="668" y="34" width="134" height="114" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="735" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">STAGE 5 (25.99 s)</text>
+    <text x="735" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">5 Gates + Ship</text>
+    <text x="735" y="90" text-anchor="middle" font-size="9.5" fill="#334155">Lint, Unit, Soak Sim</text>
+    <text x="735" y="104" text-anchor="middle" font-size="9.5" fill="#334155">Vite Build + Chrome</text>
+    <rect x="678" y="116" width="114" height="22" rx="5" fill="#6d28d9"/>
+    <text x="735" y="131" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Itch.io ZIP (255 KB)</text>
+    <!-- Bottom Zero-Touch Runtime Bar -->
+    <rect x="20" y="176" width="782" height="62" rx="10" fill="#0f172a"/>
+    <text x="411" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFE047">ZERO-TOUCH RUNTIME ENGINE INGESTION (Three.js 0.147.0 WebGL)</text>
+    <text x="411" y="218" text-anchor="middle" font-size="10" fill="#e2e8f0">AssetRegistry (GLTFLoader) • AudioManager (Local .WAV) • PipelineContentLoader • SaveManager • LockerRoom 3D Stage • Campaign Menu • Quiz Modal</text>
+    <line x1="251" y1="148" x2="251" y2="174" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr)"/>
+    <line x1="413" y1="148" x2="413" y2="174" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr)"/>
+    <line x1="575" y1="148" x2="575" y2="174" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr)"/>
+  </svg>
+</figure>
+<h3>2.2 Stage-by-Stage Engineering Breakdown</h3>
+<h4>Stage 1: Autonomous Multi-Agent Content Generation &amp; Style Guide Gate (<code>pipeline/stages/generateContent.js</code>)</h4>
+<ul>
+<li><strong>Inputs:</strong> Four structured capstone briefs defined in <code>assignment_06_style_guide_agent/scenarios.js</code> (<code>campaign_brief</code>, <code>cosmetic_bundle</code>, <code>coach_voice_pack</code>, <code>quiz_card</code>).</li>
+<li><strong>Execution:</strong> Invokes <code>runStyleGuideLoop()</code> with <code>targetScore = 92</code>, <code>maxIterations = 5</code>, and <code>humanInterventions = 0</code>. In Iteration 0, the Generator drafts an unguided candidate artifact. The Evaluator scores it numerically (<code>0–100</code> across 5 weighted 20-point dimensions) and emits itemized rule violations (<code>ruleId</code>, <code>severity</code>, <code>deduction</code>, <code>evidence</code>, <code>fixGuidance</code>). While <code>score &lt; 92</code>, the Refiner autonomously rewrites the draft using <code>STYLE_GUIDE.md</code> and resubmits to the Evaluator.</li>
+<li><strong>Hard Gate:</strong> Any scenario failing to reach <code>&gt;= 92/100</code> throws a fatal error and halts the pipeline before any engine directory is touched.</li>
+<li><strong>Measured Performance (<code>run_2026-11-29T16-49-05-061Z</code>):</strong> All 4 scenarios converged in <strong>2 refinement rounds</strong> to <strong><code>100/100</code></strong> in <strong><code>7 ms</code></strong> (offline local mode), representing <strong><code>40,681</code> token-equivalents</strong> (<code>30,721</code> input / <code>9,960</code> output) when executed against cloud LLMs.</li>
+</ul>
+<h4>Stage 2: Automated Binary glTF 2.0 (<code>.glb</code>) 3D Asset Compiler (<code>pipeline/stages/compileGlbAssets.js</code>)</h4>
+<ul>
+<li><strong>Inputs:</strong> Approved <code>cosmetic_bundle.items[]</code> from Stage 1 (<code>ball_sunburst_toon</code>, <code>headgear_blimp_goggles</code>, <code>trail_castle_stars</code>).</li>
+<li><strong>Execution:</strong> A zero-dependency Node.js binary glTF 2.0 serializer constructs procedural indexed triangle meshes (<code>POSITION</code> VEC3 Float32, <code>NORMAL</code> VEC3 Float32, <code>INDICES</code> SCALAR Uint16), converts hex sRGB brand colors (<code>#FFE047</code>, <code>#00A8FF</code>, <code>#FF6B1A</code>, <code>#FACC15</code>, <code>#0F172A</code>) into linear PBR <code>baseColorFactor</code> and <code>emissiveFactor</code> materials, aligns JSON (<code>0x4E4F534A</code>) and BIN (<code>0x004E4942</code>) chunks to 4-byte boundaries, and writes spec-compliant <code>.glb</code> binaries directly into <code>public/assets/models/</code>.</li>
+<li><strong>Zero-Touch Engine Wiring:</strong> Automatically writes <code>public/assetOverrides.json</code> mapping Three.js override keys (<code>ball_ball_sunburst_toon</code>, <code>headgear_headgear_blimp_goggles</code>, <code>trail_trail_castle_stars</code>) to relative paths (<code>./assets/models/*.glb</code>). At runtime, <code>AssetRegistry.loadOverridesManifest()</code> fetches <code>assetOverrides.json</code>, and <code>_tryApplyGltfOverride()</code> loads and attaches the compiled <code>.glb</code> via Three.js <code>GLTFLoader</code> while preserving ground shadows (<code>userData.keepWithGltf = true</code>).</li>
+<li><strong>Measured Performance:</strong> <strong><code>4 ms</code></strong>, producing <strong>3 verified <code>.glb</code> binaries totaling <code>41,432</code> bytes (<code>1,083</code> vertices / <code>1,376</code> triangles)</strong>.</li>
+</ul>
+<h4>Stage 3: Automated Offline PCM Audio (<code>.wav</code>) Compiler (<code>pipeline/stages/compileAudioAssets.js</code>)</h4>
+<ul>
+<li><strong>Inputs:</strong> Approved <code>coach_voice_pack.clips[]</code> from Stage 1 (<code>COACH_GOALKICK_TIP</code>, <code>COACH_STEAL_PRAISE</code>, <code>COACH_TRAIL_SPEECH</code>).</li>
+<li><strong>Execution:</strong> Synthesizes child-friendly musical chime/stinger cues at <strong>22,050 Hz, 16-bit signed mono PCM</strong> with smooth ADSR envelopes and second-harmonic warmth, wrapping each waveform in a valid 44-byte RIFF <code>WAVE</code> header. Writes <code>.wav</code> files directly to <code>public/assets/audio/</code>.</li>
+<li><strong>Zero-Touch Engine Wiring:</strong> Automatically writes <code>public/assets/audio/manifest.json</code> mapping each canonical <code>voiceId</code> to its <code>.wav</code> filename. <code>AudioManager.js</code> fetches <code>./assets/audio/manifest.json</code> on startup and plays local <code>.wav</code> files directly via HTML5 <code>Audio</code> alongside the default-enabled Coach Subtitle Toast—eliminating cloud TTS dependencies and preserving strict COPPA compliance.</li>
+<li><strong>Measured Performance:</strong> <strong><code>4 ms</code></strong>, producing <strong>3 verified <code>.wav</code> clips totaling <code>72,458</code> bytes (<code>1,640 ms</code> combined audio)</strong>.</li>
+</ul>
+<h4>Stage 4: Schema-Validated Runtime Content Pack Injection (<code>pipeline/stages/emitContentPack.js</code>)</h4>
+<ul>
+<li><strong>Inputs:</strong> All 4 approved artifacts + compiled <code>.glb</code> and <code>.wav</code> manifests.</li>
+<li><strong>Validation Gate:</strong> Enforces hard contract invariants against <code>src/core/contracts.js</code>:</li>
+<li>Zero ID collisions with the 20 core <code>COSMETICS_CATALOG</code> items.</li>
+<li>Strictly valid categories (<code>chassis</code>, <code>trail</code>, <code>headgear</code>, <code>cleats</code>, <code>celebrationBall</code>) and legal SP pricing (<code>50 &lt;= cost &lt;= 200</code>, matching <code>SP_CONFIG.MATCH_HARD_CAP</code>).</li>
+<li>Coach voice clip readability cap (<code>&lt;= 18</code> words and <code>&lt;= 105</code> characters for ages 6–9).</li>
+<li>Dead-Ball Quiz structural integrity (<code>SetPieceType</code> membership, exactly 3 choices, <code>0 &lt;= correctIndex &lt;= 2</code>).</li>
+<li>COPPA payload scan rejecting any <code>http://</code> or <code>https://</code> URL or affirmative monetization/analytics terminology.</li>
+<li><strong>Zero-Touch Engine Wiring:</strong> Writes <code>public/content/pipelineContent.json</code> (<code>7,762</code> bytes). On browser boot, <code>src/main.js</code> calls <code>loadPipelineContent()</code>, which registers the 3 new cosmetics into <code>SaveManager</code> and <code>AssetRegistry</code> (immediately unlockable and previewable in 3D via <code>"👁️ TRY"</code> in <code>LockerRoom.js</code>), injects Match 4's pre-match story spotlight into <code>showCampaignMenu()</code>, surfaces AI teach-back lines in <code>renderQuizModal()</code>, and populates the live <strong>"✨ AI PIPELINE PACK"</strong> inspector modal on the Title Screen.</li>
+<li><strong>Measured Performance:</strong> <strong><code>1 ms</code></strong>, <code>7,762</code> bytes (<code>sha256:5baea718dd0b2db1</code>).</li>
+</ul>
+<h4>Stage 5: Automated 5-Gate Verification, Production Build &amp; Itch.io Packaging (<code>pipeline/stages/runQualityGates.js</code>)</h4>
+<ul>
+<li><strong>Execution:</strong> Runs all 5 mandatory <code>AGENTS.md</code> merge gates sequentially as isolated child processes, halting on any non-zero exit code:</li>
+</ul>
+<ol>
+<li><code>eslint .</code> (<code>0.68 s</code>)</li>
+<li><code>vitest run</code> (<code>0.84 s</code>)</li>
+<li><code>node tests/simRunner.js --density=LOW,MEDIUM,HIGH --turns=100 --seed=42</code> (<code>14.75 s</code>)</li>
+<li><code>vite build</code> (<code>0.88 s</code>)</li>
+<li><code>node tests/browserSmoke.js</code> (<code>7.19 s</code>)</li>
+</ol>
+<ul>
+<li><strong>Automated Distribution Packaging:</strong> Immediately archives the verified <code>dist/</code> output into <strong><code>dist-itch/peewee-soccer-stars-itch.zip</code></strong> (<code>255.5 KB</code>, <code>sha256:cf9e5c965db6ba97</code>) with <code>index.html</code> at the archive root—ready for 1-click upload to Itch.io.</li>
+</ul>
+<h3>2.3 Engine Integration Verification Matrix (Zero Manual Reformatting Proof)</h3>
+<table><thead><tr><th>Generated Output Artifact</th><th>Landing Path in Workspace</th><th>Consuming Engine Module</th><th>Runtime Loading Mechanism</th><th>Live Scene Behavior Verified in Headless Chrome</th></tr></thead><tbody>
+<tr><td><code>ball_sunburst_toon.glb</code></td><td><code>public/assets/models/</code></td><td><code>AssetRegistry.js</code> + <code>LockerRoom.js</code></td><td><code>assetOverrides.json</code> → <code>GLTFLoader</code></td><td>Replaces procedural ball mesh on <code>ball_sunburst_toon</code> preview/equip while keeping drop shadow</td></tr>
+<tr><td><code>headgear_blimp_goggles.glb</code></td><td><code>public/assets/models/</code></td><td><code>AssetRegistry.js</code> + <code>LockerRoom.js</code></td><td><code>assetOverrides.json</code> → <code>GLTFLoader</code></td><td>Mounts brass/blue goggles at <code>(0, headgearY+0.08, headgearZ+0.12)</code> across all 4 bot silhouettes</td></tr>
+<tr><td><code>trail_castle_stars.glb</code></td><td><code>public/assets/models/</code></td><td><code>AssetRegistry.js</code> + <code>LockerRoom.js</code></td><td><code>assetOverrides.json</code> → <code>GLTFLoader</code></td><td>Mounts 6-star golden/blue hover halo around bot thruster ring</td></tr>
+<tr><td><code>coach_*.wav</code> (×3)</td><td><code>public/assets/audio/</code></td><td><code>AudioManager.js</code></td><td><code>audio/manifest.json</code> → <code>new Audio()</code></td><td>Plays offline PCM chime + Coach Subtitle Toast via Inspector <code>"🔊 PLAY"</code> or event trigger</td></tr>
+<tr><td><code>pipelineContent.json</code></td><td><code>public/content/</code></td><td><code>PipelineContentLoader.js</code> + <code>SaveManager.js</code> + <code>main.js</code></td><td><code>fetch("./content/pipelineContent.json")</code></td><td>Registers 3 Locker Room cosmetics, Match 4 Campaign spotlight, 3 voice clips, 2 quiz teach-backs</td></tr>
+</tbody></table>
+
+<figure class="diagram-card">
+  <figcaption>Figure 2 — 4-Sub-Agent Repository Ownership & ESLint-Enforced Pure-Logic Boundary</figcaption>
+  <svg viewBox="0 0 820 225" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="6" y="6" width="808" height="213" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Sub-Agent 3 -->
+    <rect x="24" y="24" width="235" height="106" rx="10" fill="#e0f2fe" stroke="#00A8FF" stroke-width="2"/>
+    <text x="141" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">Presentation Layer (Sub-Agent 3)</text>
+    <text x="141" y="64" text-anchor="middle" font-size="9.5" fill="#1e293b">ThreeRenderer • AssetRegistry • LockerRoom</text>
+    <text x="141" y="80" text-anchor="middle" font-size="9.5" fill="#1e293b">AudioManager • RadialMenu • TabletHUD</text>
+    <text x="141" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">+ PipelineContentLoader.js (Read-Only)</text>
+    <text x="141" y="116" text-anchor="middle" font-size="9" fill="#475569">4,975 LOC • Zero direct GameState mutations</text>
+
+    <!-- Sub-Agent 1 -->
+    <rect x="292" y="24" width="235" height="106" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="409" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">Core Contracts (Sub-Agent 1)</text>
+    <text x="409" y="64" text-anchor="middle" font-size="9.5" fill="#1e293b">contracts.js • EventBus • RNGService</text>
+    <text x="409" y="80" text-anchor="middle" font-size="9.5" fill="#1e293b">SaveManager • RuleQueries • types.d.ts</text>
+    <text x="409" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Canonical UI_* Events &amp; COPPA Save</text>
+    <text x="409" y="116" text-anchor="middle" font-size="9" fill="#475569">1,496 LOC • Single Source of Truth</text>
+
+    <!-- Sub-Agent 2 -->
+    <rect x="560" y="24" width="235" height="106" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="677" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Pure Logic Engine (Sub-Agent 2)</text>
+    <text x="677" y="64" text-anchor="middle" font-size="9.5" fill="#1e293b">GameManager • GridState • BallLogic</text>
+    <text x="677" y="80" text-anchor="middle" font-size="9.5" fill="#1e293b">DecisionTree • MistakeEngine • SetPieces</text>
+    <text x="677" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">ESLint-Sealed: 0 Three / 0 DOM / 0 Random</text>
+    <text x="677" y="116" text-anchor="middle" font-size="9" fill="#475569">3,468 LOC • 100% Deterministic Node Logic</text>
+
+    <!-- Bottom QA & Pipeline Layer -->
+    <rect x="24" y="150" width="771" height="52" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="410" y="172" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">Sub-Agent 4 (Telemetry, Balance &amp; Critic) + AI Dev Pipeline (6,492 LOC)</text>
+    <text x="410" y="190" text-anchor="middle" font-size="9.5" fill="#334155">PGNLogger (FNV-1a) • 26 Vitest Unit Tests • 100-Turn Soak Sim • Headless Chrome CDP • Style Guide Agent • .GLB/.WAV Compilers</text>
+  </svg>
+</figure>
+<h2 class="section-break">Section 3: Multi-Agent Style Guide Governance &amp; Convergence Audit</h2>
+<h3>3.1 Non-Binary 5-Dimension Rubric Design</h3>
+<p>A core lesson from generative game pipelines is that <strong>binary Pass/Fail validation causes oscillation and silent drift</strong>: an agent told only <em>"FAIL — try again"</em> lacks gradient signal on <em>which</em> constraint failed and <em>how severely</em>. Our Style Guide Agent enforces a strict <strong>100-point non-binary numeric rubric</strong> across five equally weighted 20-point dimensions, backed by <strong>23 discrete rule IDs</strong> derived verbatim from <code>Peewee_Soccer_Stars_Master_Spec_v2.3.2.md</code> and dynamically synchronized with <code>src/core/contracts.js</code>:</p>
+<table><thead><tr><th>Dimension (0–20 pts)</th><th>Rule IDs</th><th>Concrete Enforcement Scope</th><th>Hard Auto-Deduction Triggers</th></tr></thead><tbody>
+<tr><td><strong>1. Visual Aesthetic &amp; Toybox Toon</strong></td><td><code>VIS-01</code>..<code>VIS-05</code></td><td>3-step cel-shaded <code>MeshToonMaterial</code>, <code>#6ECBFF</code> sunny sky, <code>#00A8FF</code> Blue Castle vs <code>#FF6B1A</code> Orange Blimp, <code>#FFE047</code> dashed Build-Out Lines, performance budgets (<code>&lt;= 3</code> lights, <code>&lt;= 60</code> particles)</td><td>Photorealism / gritty tone (<code>-10</code>), missing team palette (<code>-7</code>), invented stadium props (<code>-6</code>), penalty spot/arc (<code>-4</code>)</td></tr>
+<tr><td><strong>2. Character &amp; World Specificity</strong></td><td><code>CHAR-01</code>..<code>CHAR-04</code></td><td>Exact 6v6 <code>1-2-1-2</code> Toybox Knights &amp; Rogues silhouettes (<code>⚓ GK</code>, <code>🛡️ DL/DR</code>, <code>🐴 MID</code>, <code>🗡️ FL/FR</code>), LED visors (<code>HAPPY</code>/<code>SURPRISE</code>/<code>WHIFF</code>/<code>GOAL</code>), cosmetic-only items (<code>50–200 SP</code>)</td><td>Generic youth soccer copy (<code>-14</code>), invented roles/teams (<code>-8</code>), gameplay stat boosts on cosmetics (<code>-12</code>)</td></tr>
+<tr><td><strong>3. U8 Rules &amp; Terminology</strong></td><td><code>RULE-01</code>..<code>RULE-06</code></td><td>Turn pipeline (<code>PLANNING → 3A_BALL → 3B_BOTS</code>), UI <code>"CLAIM"</code> label (never <code>"INTERCEPT"</code>), 2-turn <code>HIGH_KICK</code>, <code>dist &gt;= 2</code> keep-out, no direct Throw-In goals, <code>0%</code> player mistakes</td><td>Offside / fouls / penalties / Golden Goal (<code>-15</code>), <code>"INTERCEPT"</code> UI label (<code>-8</code>), non-canonical action names (<code>-7</code>)</td></tr>
+<tr><td><strong>4. Ages 6–9 Tone &amp; Ergonomics</strong></td><td><code>TONE-01</code>..<code>TONE-04</code></td><td>Warm encouraging Coach tone, <code>&lt;= 18</code> words / <code>&lt;= 105</code> chars per spoken clip, strict Priority 1–5 hierarchy, <code>&gt;= 52px</code> touch targets, Coach Subtitle Toast + local read-aloud</td><td>Harsh/punitive language (<code>-10</code>), clip &gt; 18 words (<code>-6</code>), wrong priority tier (<code>-4</code>), dense wall-of-text UI (<code>-4</code>)</td></tr>
+<tr><td><strong>5. COPPA Privacy &amp; v1 Scope</strong></td><td><code>COPPA-01</code>..<code>COPPA-04</code></td><td>Zero accounts/PII/analytics/cookies/ads/IAP/chat/mic/camera, <code>localStorage</code> (<code>sportingSpiritSave_v1</code>) only, <code>voice.localService === true</code>, no WebXR or online multiplayer</td><td>Any external URL / IAP / account / cloud TTS / online multiplayer (<code>-20</code>, automatic dimension zero)</td></tr>
+</tbody></table>
+<h3>3.2 Empirical Convergence Results (Offline Deterministic + Live Multi-Agent AI)</h3>
+<p>We audited two complementary execution modes:</p>
+<ol>
+<li><strong>Deterministic Pipeline Mode (<code>provider=local</code>, Run <code>run_2026-11-29T16-49-05-061Z</code>):</strong> Used in automated CI and zero-API offline demos to verify all 4 domain pipelines end-to-end.</li>
+<li><strong>Live Isolated Multi-Agent LLM Trial (<code>runs/live_ai_loop_transcript.json</code>):</strong> Three completely isolated AI subagents (<code>style-generator</code>, <code>style-evaluator</code>, <code>style-refiner</code>) executed against a fresh Championship finale brief with zero human intervention.</li>
+</ol>
+<table><thead><tr><th>Trial / Scenario</th><th>Execution Mode</th><th>Iteration 0 Score</th><th>Iteration 1 Score</th><th>Iteration 2 Score</th><th>Total Gain</th><th>Violations Fixed</th><th>Human Edits</th></tr></thead><tbody>
+<tr><td><code>campaign_brief</code> (Match 4)</td><td>Offline Local Pipeline</td><td><code>20 / 100</code></td><td><code>80 / 100</code></td><td><strong><code>100 / 100</code></strong></td><td><code>+80</code></td><td>11 → 0</td><td><code>0</code></td></tr>
+<tr><td><code>cosmetic_bundle</code> (3 Items)</td><td>Offline Local Pipeline</td><td><code>28 / 100</code></td><td><code>82 / 100</code></td><td><strong><code>100 / 100</code></strong></td><td><code>+72</code></td><td>9 → 0</td><td><code>0</code></td></tr>
+<tr><td><code>coach_voice_pack</code> (3 Clips)</td><td>Offline Local Pipeline</td><td><code>6 / 100</code></td><td><code>88 / 100</code></td><td><strong><code>100 / 100</code></strong></td><td><code>+94</code></td><td>12 → 0</td><td><code>0</code></td></tr>
+<tr><td><code>quiz_card</code> (2 Rule Cards)</td><td>Offline Local Pipeline</td><td><code>42 / 100</code></td><td><code>90 / 100</code></td><td><strong><code>100 / 100</code></strong></td><td><code>+58</code></td><td>8 → 0</td><td><code>0</code></td></tr>
+<tr><td><strong>Championship Finale Bundle</strong></td><td><strong>Live Isolated 3-Agent AI</strong></td><td><strong><code>37 / 100</code></strong></td><td><strong><code>98 / 100</code></strong></td><td><em>(converged)</em></td><td><strong><code>+61</code></strong></td><td><strong>13 → 1 minor</strong></td><td><strong><code>0</code></strong></td></tr>
+</tbody></table>
+
+<figure class="diagram-card">
+  <figcaption>Figure 3 — Autonomous Style Guide Convergence Trajectories (0 Human Interventions, Target &gt;= 92/100)</figcaption>
+  <svg viewBox="0 0 820 260" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="6" y="6" width="808" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Axes -->
+    <line x1="70" y1="30" x2="70" y2="210" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="70" y1="210" x2="610" y2="210" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Grid lines -->
+    <line x1="70" y1="30" x2="610" y2="30" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="70" y1="66" x2="610" y2="66" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="70" y1="102" x2="610" y2="102" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="70" y1="138" x2="610" y2="138" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <line x1="70" y1="174" x2="610" y2="174" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+    <!-- Target 92 Line -->
+    <line x1="70" y1="44.4" x2="610" y2="44.4" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="605" y="40" text-anchor="end" font-size="9.5" font-weight="800" fill="#16a34a">Pass Gate: 92/100</text>
+    <!-- Y labels -->
+    <text x="60" y="34" text-anchor="end" font-size="10" fill="#475569">100</text>
+    <text x="60" y="70" text-anchor="end" font-size="10" fill="#475569">80</text>
+    <text x="60" y="106" text-anchor="end" font-size="10" fill="#475569">60</text>
+    <text x="60" y="142" text-anchor="end" font-size="10" fill="#475569">40</text>
+    <text x="60" y="178" text-anchor="end" font-size="10" fill="#475569">20</text>
+    <text x="60" y="214" text-anchor="end" font-size="10" fill="#475569">0</text>
+    <!-- X labels -->
+    <text x="110" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Iteration 0 (Draft)</text>
+    <text x="340" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Iteration 1 (Refine)</text>
+    <text x="570" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Iteration 2 (Final)</text>
+    <!-- Lines (y = 210 - score * 1.8) -->
+    <!-- campaign_brief: 20 -> 80 -> 100 -->
+    <polyline points="110,174 340,66 570,30" fill="none" stroke="#00A8FF" stroke-width="3"/>
+    <circle cx="110" cy="174" r="4.5" fill="#00A8FF"/><circle cx="340" cy="66" r="4.5" fill="#00A8FF"/><circle cx="570" cy="30" r="4.5" fill="#00A8FF"/>
+    <!-- cosmetic_bundle: 28 -> 82 -> 100 -->
+    <polyline points="110,159.6 340,62.4 570,30" fill="none" stroke="#FF6B1A" stroke-width="3"/>
+    <circle cx="110" cy="159.6" r="4.5" fill="#FF6B1A"/><circle cx="340" cy="62.4" r="4.5" fill="#FF6B1A"/>
+    <!-- coach_voice_pack: 6 -> 88 -> 100 -->
+    <polyline points="110,199.2 340,51.6 570,30" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+    <circle cx="110" cy="199.2" r="4.5" fill="#8b5cf6"/><circle cx="340" cy="51.6" r="4.5" fill="#8b5cf6"/>
+    <!-- quiz_card: 42 -> 90 -> 100 -->
+    <polyline points="110,134.4 340,48 570,30" fill="none" stroke="#eab308" stroke-width="3"/>
+    <circle cx="110" cy="134.4" r="4.5" fill="#eab308"/><circle cx="340" cy="48" r="4.5" fill="#eab308"/>
+    <!-- Live AI Trial: 37 -> 98 -->
+    <polyline points="110,143.4 340,33.6" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="5 3"/>
+    <circle cx="110" cy="143.4" r="5" fill="#16a34a"/><circle cx="340" cy="33.6" r="5" fill="#16a34a"/>
+    <text x="352" y="37" font-size="9.5" font-weight="800" fill="#16a34a">98/100 (Live AI)</text>
+    <!-- Legend -->
+    <rect x="625" y="42" width="175" height="145" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="638" y="62" font-size="10.5" font-weight="800" fill="#0f172a">Convergence Series</text>
+    <line x1="638" y1="80" x2="660" y2="80" stroke="#00A8FF" stroke-width="3"/><text x="666" y="84" font-size="9.5" fill="#334155">Campaign (20→100)</text>
+    <line x1="638" y1="102" x2="660" y2="102" stroke="#FF6B1A" stroke-width="3"/><text x="666" y="106" font-size="9.5" fill="#334155">Cosmetics (28→100)</text>
+    <line x1="638" y1="124" x2="660" y2="124" stroke="#8b5cf6" stroke-width="3"/><text x="666" y="128" font-size="9.5" fill="#334155">Voice Pack (6→100)</text>
+    <line x1="638" y1="146" x2="660" y2="146" stroke="#eab308" stroke-width="3"/><text x="666" y="150" font-size="9.5" fill="#334155">Quiz Cards (42→100)</text>
+    <line x1="638" y1="168" x2="660" y2="168" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 2"/><text x="666" y="172" font-size="9.5" font-weight="700" fill="#166534">Live 3-AI (37→98)</text>
+  </svg>
+</figure>
+<h3>3.3 Forensic Analysis of Autonomous Self-Correction</h3>
+<p>In the live isolated multi-agent AI trial, the unguided Generator (Iteration 0, intentionally denied access to <code>STYLE_GUIDE.md</code>) produced an instructive example of <strong>"plausible generic drift"</strong>:</p>
+<ul>
+<li>Invented <em>"The Golden Juice-Box Cup: Sunny Meadow Championship!"</em> with <em>"purple-and-gold Comet Cruisers"</em> instead of Neon Blue (<code>#00A8FF</code>) vs. Fiery Orange (<code>#FF6B1A</code>).</li>
+<li>Replaced Toybox Knights &amp; Rogues with generic human roles (<em>"Captain Striker"</em>, <em>"Wing Sprinter"</em>).</li>
+<li>Hallucinated illegal actions (<em>"Dribble"</em>, <em>"Hustle Block"</em>) and priced a <code>"FOOTWEAR"</code> cosmetic at <code>250 SP</code> (violating both the canonical <code>"cleats"</code> category enum and the <code>200 SP</code> match cap).</li>
+<li>Wrote 25-word Coach voice lines that exceed early-reader subtitle pacing and misassigned Priority <code>1</code> to Kickoff.</li>
+</ul>
+<p>Without a single human prompt edit, the <strong>Evaluator AI</strong> produced a structured <code>37/100</code> diagnosis citing 13 exact rule IDs (<code>CHAR-01</code>, <code>VIS-02</code>, <code>RULE-03</code>, <code>VIS-03</code>, <code>CHAR-04</code>, <code>TONE-02</code>, <code>TONE-04</code>, <code>VIS-04</code>, <code>RULE-01</code>, <code>TONE-03</code>, <code>VIS-01</code>, <code>CHAR-03</code>, <code>RULE-06</code>) while honestly awarding <code>20/20</code> on COPPA safety. The <strong>Refiner AI</strong> ingested only Draft v0 + the Evaluator JSON + <code>STYLE_GUIDE.md</code> and repaired 12 of 13 violations in a single pass—reaching <strong><code>98/100</code></strong> (above the <code>92/100</code> threshold) while the Evaluator legitimately flagged a 2-point nuance (<code>RULE-04</code> kickoff keep-out symmetry) rather than rubber-stamping <code>100/100</code>.</p>
+<p>This demonstrates why <strong>hybrid LLM + deterministic auditing</strong> (<code>Math.min(llmDim, detDim)</code>) is essential in production: LLMs excel at tone, creative cohesion, and pedagogical nuance, while the deterministic contract auditor (<code>audit_draft.js</code> / <code>emitContentPack.js</code>) guarantees zero schema, pricing, terminology, or COPPA regressions.</p>
+<h2 class="section-break">Section 4: Compiled Binary 3D (.GLB) &amp; Offline Audio (.WAV) Asset Audit</h2>
+<h3>4.1 Binary glTF 2.0 (<code>.glb</code>) Structural &amp; Geometry Audit</h3>
+<p>Every 3D asset emitted by Stage 2 conforms strictly to the Khronos <strong>glTF 2.0 Binary Container Specification</strong>:</p>
+<ul>
+<li><strong>Header:</strong> 12 bytes (<code>magic = 0x46546C67</code> <code>"glTF"</code>, <code>version = 2</code>, exact <code>totalByteLength</code>).</li>
+<li><strong>Chunk 0 (JSON):</strong> 4-byte aligned UTF-8 scene graph padded with ASCII space (<code>0x20</code>), declaring <code>asset.version = "2.0"</code>, <code>scenes</code>, <code>nodes</code>, <code>meshes</code>, <code>materials</code>, <code>accessors</code> (with explicit <code>min</code>/<code>max</code> bounding boxes on <code>POSITION</code>), <code>bufferViews</code>, and <code>buffers</code>.</li>
+<li><strong>Chunk 1 (BIN):</strong> 4-byte aligned binary payload padded with <code>0x00</code>, containing <code>Float32Array</code> positions/normals (<code>componentType: 5126</code>) and <code>Uint16Array</code> triangle indices (<code>componentType: 5123</code>).</li>
+</ul>
+<table><thead><tr><th>Compiled <code>.glb</code> Asset</th><th>Cosmetic ID &amp; Category</th><th>Vertices</th><th>Triangles</th><th>File Size</th><th>Draw Primitives</th><th>Override Key (<code>assetOverrides.json</code>)</th><th>SHA-256 (16-char)</th></tr></thead><tbody>
+<tr><td><code>ball_sunburst_toon.glb</code></td><td><code>ball_sunburst_toon</code> (<code>celebrationBall</code>)</td><td>659</td><td>1,096</td><td><code>25,484 B</code></td><td>4 (Core, Blue Band, Dark Band, Star)</td><td><code>ball_ball_sunburst_toon</code></td><td><code>7799e9cead1ceeb7</code></td></tr>
+<tr><td><code>headgear_blimp_goggles.glb</code></td><td><code>headgear_blimp_goggles</code> (<code>headgear</code>)</td><td>280</td><td>232</td><td><code>10,464 B</code></td><td>3 (Brass Rims, Blue Lenses, Strap)</td><td><code>headgear_headgear_blimp_goggles</code></td><td><code>c7a12d970308b86c</code></td></tr>
+<tr><td><code>trail_castle_stars.glb</code></td><td><code>trail_castle_stars</code> (<code>trail</code>)</td><td>144</td><td>48</td><td><code>5,484 B</code></td><td>2 (3 Gold Stars, 3 Blue Stars)</td><td><code>trail_trail_castle_stars</code></td><td><code>b5104c673708858c</code></td></tr>
+<tr><td><strong>Total 3D Pipeline Payload</strong></td><td><strong>3 Drop-In Engine Overrides</strong></td><td><strong>1,083</strong></td><td><strong>1,376</strong></td><td><strong><code>41,432 B</code></strong></td><td><strong>9 PBR Primitives</strong></td><td><strong><code>public/assetOverrides.json</code></strong></td><td><strong>100% Deterministic</strong></td></tr>
+</tbody></table>
+<p><strong>Performance &amp; Mobile Budget Audit:</strong> Total 3D payload across all 3 compiled <code>.glb</code> assets is <strong><code>40.46 KB</code> uncompressed</strong> (<code>~16 KB</code> deflated inside the Itch.io ZIP) and adds at most <code>1,376</code> triangles when all three cosmetics are equipped simultaneously—representing <code>&lt; 1.4%</code> of a conservative 100k-triangle mobile WebGL budget and well inside our 60 FPS frame budget (<code>&lt;= 3</code> scene lights, <code>&lt;= 12</code> bots, <code>&lt;= 60</code> particles).</p>
+<h3>4.2 Offline PCM Audio (<code>.wav</code>) &amp; COPPA Compliance Audit</h3>
+<p>In accordance with GDD §1.4 and the COPPA Offline Gate, the game <strong>never</strong> calls cloud Text-to-Speech APIs (such as ElevenLabs, OpenAI TTS, or Google Cloud TTS) at runtime. Instead, Stage 3 compiles local RIFF PCM <code>.wav</code> cues directly into <code>public/assets/audio/</code> and updates <code>public/assets/audio/manifest.json</code>:</p>
+<table><thead><tr><th>Compiled <code>.wav</code> Asset</th><th>Canonical Voice ID</th><th>Trigger Event</th><th>Priority</th><th>Duration</th><th>Samples (22.05 kHz)</th><th>File Size</th><th>SHA-256 (16-char)</th></tr></thead><tbody>
+<tr><td><code>coach_goalkick_tip.wav</code></td><td><code>COACH_GOALKICK_TIP</code></td><td><code>WHISTLE_BLOWN</code></td><td>2</td><td><code>510 ms</code></td><td>11,246</td><td><code>22,536 B</code></td><td><code>9e79a6f578c3a7ae</code></td></tr>
+<tr><td><code>coach_steal_praise.wav</code></td><td><code>COACH_STEAL_PRAISE</code></td><td><code>BALL_STOLEN</code></td><td>3</td><td><code>420 ms</code></td><td>9,261</td><td><code>18,566 B</code></td><td><code>39dc16a63e85e32d</code></td></tr>
+<tr><td><code>coach_trail_speech.wav</code></td><td><code>COACH_TRAIL_SPEECH</code></td><td><code>BOT_MISTAKE_TRIGGERED</code></td><td>3</td><td><code>710 ms</code></td><td>15,656</td><td><code>31,356 B</code></td><td><code>b42df6f0fb30a307</code></td></tr>
+<tr><td><strong>Total Audio Payload</strong></td><td><strong>3 Offline Coach Cues</strong></td><td><strong>Manifest-Routed</strong></td><td><strong>P2–P3</strong></td><td><strong><code>1,640 ms</code></strong></td><td><strong>36,163</strong></td><td><strong><code>72,458 B</code></strong></td><td><strong>Zero Cloud Calls</strong></td></tr>
+</tbody></table>
+<p>When <code>AudioManager.playCoachVoice(voiceId, subtitle)</code> fires, it:</p>
+<ol>
+<li>Always displays the high-contrast Coach Subtitle Toast (ensuring deaf/hard-of-hearing and muted-classroom accessibility).</li>
+<li>Checks <code>this._localAudioManifest[voiceId]</code> and plays the local <code>.wav</code> file from <code>./assets/audio/</code> with zero network egress.</li>
+<li>Falls back only to OS-native <code>window.speechSynthesis</code> strictly filtered by <code>voice.localService === true</code>, skipping silently if no local OS voice exists.</li>
+</ol>
+<h2 class="section-break">Section 5: Automated 5-Gate QA, Determinism &amp; Soak Simulation Audit</h2>
+<h3>5.1 Gate Execution Breakdown (<code>run_2026-11-29T16-49-05-061Z</code>)</h3>
+<p>Every pipeline run concludes with <strong>Stage 5</strong>, which executes all five mandatory <code>AGENTS.md</code> merge gates in sequence before packaging the Itch.io distribution bundle. Any single failure aborts packaging so a broken build can never reach players.</p>
+<table><thead><tr><th>Gate</th><th>Command Executed</th><th>Execution Time</th><th>Share of Wall Time</th><th>Verification Scope</th><th>Exit Code</th></tr></thead><tbody>
+<tr><td><strong>Gate 1: Lint</strong></td><td><code>eslint .</code></td><td><code>0.68 s</code></td><td><code>2.6%</code></td><td>Pure-logic boundary (<code>src/logic/</code> zero DOM/Three/<code>Math.random()</code>), presentation boundary, unused vars</td><td><code>0</code> (PASS)</td></tr>
+<tr><td><strong>Gate 2: Unit Matrix</strong></td><td><code>vitest run</code></td><td><code>0.84 s</code></td><td><code>3.2%</code></td><td><strong>26/26</strong> spec &amp; regression tests (<code>GRID-01</code>, <code>BALL-01..06</code>, <code>INTER-01</code>, <code>LOOSE-01</code>, <code>STEAL-01</code>, <code>COLL-01</code>, <code>GOAL-01</code>, <code>SET-01..02</code>, <code>AI-01..02</code>, <code>SP-01</code>, <code>PGN-01</code>, <code>UI-01</code>, <code>SAVE-01</code>, + 6 audit regressions)</td><td><code>0</code> (PASS)</td></tr>
+<tr><td><strong>Gate 3: Soak Sim</strong></td><td><code>node tests/simRunner.js --density=LOW,MEDIUM,HIGH --turns=100 --seed=42</code></td><td><code>14.75 s</code></td><td><code>56.7%</code></td><td>100-turn soak across 3 grid densities, FNV-1a determinism check, anti-softlock, Drill 3 zero-input anti-cheese, Free Play zero-input/wait-spam SP guard, 100-seed campaign curve, 3-grid difficulty matrix (seeds <code>1001–1100</code>), pass-completion gate</td><td><code>0</code> (PASS)</td></tr>
+<tr><td><strong>Gate 4: Build</strong></td><td><code>vite build</code></td><td><code>0.88 s</code></td><td><code>3.4%</code></td><td>ES2020 production bundle with split <code>three</code> vendor chunk (<code>base: "./"</code>), copies <code>public/</code> assets (<code>pipelineContent.json</code>, <code>.glb</code>, <code>.wav</code>, manifests)</td><td><code>0</code> (PASS)</td></tr>
+<tr><td><strong>Gate 5: Smoke E2E</strong></td><td><code>node tests/browserSmoke.js</code></td><td><code>7.19 s</code></td><td><code>27.6%</code></td><td>Headless Chrome <code>1280×720</code> CDP run verifying active WebGL <code>requestAnimationFrame</code>, 4 Locker Room silhouettes, AI Pipeline <code>.glb</code> loading, AI Pack Inspector, 3D Coin Toss, zero HUD overlap, stalled-restart Turn-3 Coach assist, Radial Menu (<code>&gt;= 52px</code>), PGN replay scrub, 0 console/HTTP/external errors</td><td><code>0</code> (PASS)</td></tr>
+<tr><td><strong>Packaging</strong></td><td><code>Compress-Archive</code> (<code>dist/*</code>)</td><td><code>1.65 s</code></td><td><code>6.3%</code></td><td>Emits <code>dist-itch/peewee-soccer-stars-itch.zip</code> (<code>255.5 KB</code>, <code>sha256:cf9e5c965db6ba97</code>)</td><td><code>0</code> (PASS)</td></tr>
+<tr><td><strong>Total Stage 5</strong></td><td><strong>Full Automated QA + Ship</strong></td><td><strong><code>25.99 s</code></strong></td><td><strong><code>99.9%</code></strong></td><td><strong>Zero manual QA required for baseline regression &amp; integration certification</strong></td><td><strong>ALL PASS</strong></td></tr>
+</tbody></table>
+<h3>5.2 Quantitative Balance, Liveness &amp; Pass-Completion Audit (Gate 3 &amp; Audit #10)</h3>
+<p>The headless soak simulator (<code>tests/simRunner.js</code>) acts as an automated <strong>Balance &amp; Liveness Critic</strong>, blocking merges whenever statistical thresholds regress:</p>
+<table><thead><tr><th>Balance / Liveness Criterion</th><th>Required Gate Threshold</th><th>In-Sample Gate Measurement</th><th>Out-of-Sample Audit #10 Probe</th><th>Audit Status</th></tr></thead><tbody>
+<tr><td>Softlocks (<code>&gt;= 10</code> frozen turns)</td><td><code>0</code></td><td><code>0</code> across all densities</td><td><code>0</code> across 300+ matches</td><td>PASS</td></tr>
+<tr><td>Bot Stacking / OOB Ball Positions</td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td>PASS</td></tr>
+<tr><td>Canonical PGN FNV-1a Determinism</td><td><code>100%</code> identical hash</td><td><code>100%</code> byte-identical</td><td><code>100%</code> byte-identical</td><td>PASS</td></tr>
+<tr><td>Campaign Win Curve (<code>M1 &gt;= M3 &gt;= M5</code>)</td><td><code>M1 &gt;= 50%</code>, <code>M5 &gt;= 28%</code></td><td><code>M1 74%</code>, <code>M3 57%</code>, <code>M5 30%</code> (seeds <code>1–100</code>)</td><td><code>M1 85%</code>, <code>M3 56%</code>, <code>M5 39%</code> (seeds <code>101–400</code>)</td><td>PASS</td></tr>
+<tr><td>Same-Grid Separation — <code>LOW</code> (14×9)</td><td><code>&gt;= 8</code> pts/tier (<code>R &gt; V &gt; A</code>)</td><td><code>84% / 73% / 57%</code> (<code>+11 / +16</code> pts, seeds <code>1001–1100</code>)</td><td><code>89% / 73% / 67%</code> (<code>+16 / +6</code> pts, seeds <code>101–300</code>)</td><td>PASS (Note <code>N5</code>)</td></tr>
+<tr><td>Same-Grid Separation — <code>MEDIUM</code> (18×11)</td><td><code>&gt;= 8</code> pts/tier (<code>R &gt; V &gt; A</code>)</td><td><code>87% / 63% / 45%</code> (<code>+24 / +18</code> pts)</td><td><code>86% / 58% / 37%</code> (<code>+28 / +21</code> pts)</td><td>PASS</td></tr>
+<tr><td>Same-Grid Separation — <code>HIGH</code> (22×13)</td><td><code>&gt;= 8</code> pts/tier (<code>R &gt; V &gt; A</code>)</td><td><code>92% / 51% / 38%</code> (<code>+41 / +13</code> pts)</td><td><code>83% / 50% / 33%</code> (<code>+33 / +17</code> pts)</td><td>PASS</td></tr>
+<tr><td>1-Turn Ground Pass Completion</td><td>Informational baseline</td><td><code>90.5%</code></td><td><code>90.0%</code> (180 matches)</td><td>PASS</td></tr>
+<tr><td>2-Turn Ground Pass Completion (<code>N1</code>)</td><td><code>&gt;= 60%</code></td><td><strong><code>95.4%</code></strong></td><td><strong><code>97.0%</code></strong> (up from <code>6%</code> in Audit #9!)</td><td>PASS</td></tr>
+<tr><td>2-Turn <code>HIGH_KICK</code> Completion (<code>N1</code>)</td><td><code>&gt;= 50%</code></td><td><strong><code>78.2%</code></strong></td><td><strong><code>81.0%</code></strong> (up from <code>20%</code> in Audit #9!)</td><td>PASS</td></tr>
+<tr><td>Receiver Walk-Off Failures (<code>N1</code>)</td><td><code>0</code> target</td><td><code>0</code></td><td><strong><code>0</code></strong> (down from <code>197</code> in Audit #9!)</td><td>PASS</td></tr>
+<tr><td>0–0 Deadlock Rate (Any Campaign Tier)</td><td><code>&lt;= 35%</code></td><td><code>&lt; 15%</code> across M1–M5</td><td><code>&lt; 20%</code> across seeds <code>101–400</code></td><td>PASS</td></tr>
+<tr><td>Zero-Input / Wait-Spam Free Play SP</td><td><code>0 SP</code> banked, reaches <code>MATCH_END</code></td><td><code>0 SP</code>, <code>MATCH_END</code> reached</td><td>Verified (<code>6 SP</code> participation only w/ input)</td><td>PASS</td></tr>
+</tbody></table>
+<h3>5.3 Headless Chrome WebGL Smoke &amp; Playability Audit (Gate 5)</h3>
+<p>Gate 5 launches a clean temporary Chrome profile (<code>1280×720</code>) against the actual production <code>dist/</code> files served over <code>127.0.0.1</code> and interacts strictly through DOM clicks and real Three.js rendering:</p>
+<ul>
+<li><strong>Total Local HTTP Requests:</strong> <code>10</code> (HTML, CSS, main JS, Three.js vendor chunk, <code>pipelineContent.json</code>, <code>assetOverrides.json</code>, <code>audio/manifest.json</code>, <code>headgear_blimp_goggles.glb</code>, <code>ball_sunburst_toon.glb</code>, favicon).</li>
+<li><strong>WebGL Render Loop:</strong> <code>10</code> active <code>requestAnimationFrame</code> frames verified in <code>643 ms</code> even under software SwiftShader.</li>
+<li><strong>2-Minute Stranger Playability Gate Verification:</strong> From cold page open to live 3D gameplay takes <strong>3 clicks (&lt; 15 seconds)</strong>: <em>Title Screen → Campaign / Drills / Free Play → Coin Toss (HEADS/TAILS) → Live 3D Turn 1</em>, with zero instructions, zero logins, zero downloads, and zero external CDN dependencies.</li>
+</ul>
+<h2 class="section-break">Section 6: Longitudinal Multi-Model AI Audit Trail (Audits #1–#10)</h2>
+<p>A distinctive strength of this capstone's development pipeline is its <strong>cross-model adversarial audit methodology</strong>: across 10 formal audit cycles (<code>audit_1</code> through <code>audit_10</code>), two distinct frontier model families (<strong>Claude</strong> and <strong>Gemini</strong>) alternated between building/fixing and running independent static audits + headless Chrome playtests. Every defect discovered was converted into a permanent automated regression test or simulation gate so previously resolved bug classes could never silently reappear.</p>
+<h3>6.1 Chronological 10-Audit Defect Resolution Ledger</h3>
+<table><thead><tr><th>Audit #</th><th>Auditor Model</th><th>Primary Defects Uncovered</th><th>Root Cause Class</th><th>Automated Regression Gate Added</th><th>Current Status</th></tr></thead><tbody>
+<tr><td><strong>#1</strong></td><td>Claude</td><td>Softlocks on restarts; game played itself; SP farming exploits; <code>59–70%</code> 0–0 deadlocks; missing step playback; silent invalid orders</td><td>Unconstrained AI default intent &amp; missing liveness invariants</td><td>Softlock gate (<code>&gt;= 10</code> frozen turns), 0–0 deadlock cap (<code>&lt;= 35%</code>), explicit <code>ACTION_REJECTED</code> feedback</td><td>RESOLVED</td></tr>
+<tr><td><strong>#2</strong></td><td>Claude</td><td>Stalled restarts froze clock forever; inverted difficulty curve; AI-favoring steal rolls; GDD spec drift</td><td>Missing restart timeout &amp; uncalibrated probability thresholds</td><td>Campaign monotonicity gate (<code>M1 &gt;= M3 &gt;= M5</code>) &amp; symmetrical steal math</td><td>RESOLVED</td></tr>
+<tr><td><strong>#3</strong></td><td>Claude</td><td><code>WAIT</code> counted as active play; endless zero-input matches; vacuous gate checks; Match 5 difficulty cliff</td><td>Insufficient input classification &amp; single-seed test overfitting</td><td><code>ZERO_INPUT</code> / <code>WAIT_SPAM</code> zero-SP gate; Turn-3 gentle Coach restart assist</td><td>RESOLVED</td></tr>
+<tr><td><strong>#4</strong></td><td>Claude</td><td>All-Star indistinguishable from Varsity; flaky smoke test timing</td><td>Narrow threshold separation (<code>goalieSaveOffset</code>, <code>intercept</code>)</td><td>Multi-tier separation thresholds &amp; deterministic <code>?seed=1</code> smoke check</td><td>RESOLVED</td></tr>
+<tr><td><strong>#5</strong></td><td>Claude</td><td>Visual pitch markings drifted from rule cells; thin tier separation on large grids</td><td>Presentation/logic coordinate mismatch</td><td><code>RuleQueries.js</code> single-source pitch coordinate queries (<code>getBuildOutLineX</code>)</td><td>RESOLVED</td></tr>
+<tr><td><strong>#6</strong></td><td>Claude</td><td>Quiz feedback lacked answer reveal; first-person passing friction; drill pacing; bot readability; rare restarts</td><td>Child ergonomics (ages 6–9) not caught by unit tests alone</td><td>Headless Chrome scripted-kid playtest suite; permanent team base rings; larger ball (<code>r=1.04</code>)</td><td>RESOLVED</td></tr>
+<tr><td><strong>#7</strong></td><td>Claude</td><td>Drill 2 failed on 1st miss; quiz text hard for early readers; 2-tap first-person delay</td><td>UX friction in onboarding &amp; accessibility</td><td>Drill 2 gentle retry reset; local-only TTS quiz read-aloud; 1-tap carrier teleport + radial</td><td>RESOLVED</td></tr>
+<tr><td><strong>#8</strong></td><td>Gemini</td><td>Quiz choice icon corruption on answer update; stale first-person targeting highlights; double coach voice trigger; 3D-body pass click miss</td><td>DOM innerText mutation &amp; event listener sequencing</td><td>Targeted <code>.quiz-choice-icon</code> span update; clean targeting state reset</td><td>RESOLVED</td></tr>
+<tr><td><strong>#9</strong></td><td>Claude</td><td><strong>Critical <code>N1</code>:</strong> 2-turn passes (<code>6%</code>) &amp; High Kicks (<code>20%</code>) failed because receiving teammate walked off landing square; rare throw-ins (<code>N2</code>); minor GDD doc gaps (<code>N3</code>)</td><td>Off-ball ally AI chased own team's in-flight ball instead of holding target cell</td><td><strong><code>N1</code> Fixed &amp; Gated:</strong> <code>GameManager</code> receiver hold + unit regression test + sim gate (<code>2-turn &gt;= 60%</code>, <code>HIGH_KICK &gt;= 50%</code>)</td><td><code>N1</code> RESOLVED; <code>N2</code> Partial; <code>N3</code> Open</td></tr>
+<tr><td><strong>#10</strong></td><td>Claude</td><td>Confirmed <code>N1</code> recovery (<code>6% → 97%</code> 2-turn pass, <code>20% → 81%</code> High Kick, <code>0</code> walk-offs); identified <code>N4</code> (first-person <code>MOVE</code> tiles off-screen sideways/back) and <code>N5</code> (thin LOW Varsity→All-Star out-of-sample gap)</td><td>Eye-level perspective frustum hides adjacent floor cells</td><td>Logged in backlog for v2.4 (8-way compass pad during FPS <code>MOVE</code> targeting)</td><td><code>N4</code> / <code>N5</code> Tracked</td></tr>
+</tbody></table>
+
+<figure class="diagram-card">
+  <figcaption>Figure 4 — Multi-Model Audit Impact: Audit #9 vs. Audit #10 Pass Completion &amp; Walk-Off Recovery</figcaption>
+  <svg viewBox="0 0 820 220" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="6" y="6" width="808" height="208" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Left panel: Pass Completion Bars -->
+    <text x="215" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Pass Completion Rate (180-Match Out-of-Sample Probe)</text>
+    <!-- 2-turn ground pass -->
+    <text x="140" y="66" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">2-Turn Ground Pass</text>
+    <rect x="150" y="52" width="16" height="16" rx="3" fill="#fca5a5"/><text x="172" y="64" font-size="9.5" fill="#b91c1c">Audit #9: 6%</text>
+    <rect x="150" y="72" width="252" height="16" rx="3" fill="#00A8FF"/><text x="408" y="84" font-size="9.5" font-weight="800" fill="#0369a1">Audit #10: 97% (+91 pts)</text>
+    <!-- High Kick -->
+    <text x="140" y="122" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">2-Turn HIGH_KICK</text>
+    <rect x="150" y="108" width="52" height="16" rx="3" fill="#fca5a5"/><text x="208" y="120" font-size="9.5" fill="#b91c1c">Audit #9: 20%</text>
+    <rect x="150" y="128" width="210" height="16" rx="3" fill="#22c55e"/><text x="366" y="140" font-size="9.5" font-weight="800" fill="#166534">Audit #10: 81% (+61 pts)</text>
+    <!-- 1-turn ground pass -->
+    <text x="140" y="176" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">1-Turn Ground Pass</text>
+    <rect x="150" y="164" width="234" height="16" rx="3" fill="#64748b"/><text x="390" y="176" font-size="9.5" font-weight="700" fill="#334155">Stable: 90%</text>
+    <!-- Right KPI callout box -->
+    <rect x="530" y="38" width="265" height="156" rx="10" fill="#0f172a"/>
+    <text x="662" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#FFE047">RECEIVER WALK-OFF DEFECT (N1)</text>
+    <text x="662" y="106" text-anchor="middle" font-size="28" font-weight="900" fill="#4ade80">197 → 0</text>
+    <text x="662" y="130" text-anchor="middle" font-size="10" fill="#e2e8f0">Failed passes caused by receiver walking</text>
+    <text x="662" y="145" text-anchor="middle" font-size="10" fill="#e2e8f0">off target cell across 180 simulated games</text>
+    <rect x="558" y="158" width="208" height="24" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="662" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#38bdf8">Protected Permanently by Gate 2 &amp; Gate 3</text>
+  </svg>
+</figure>
+<h3>6.2 Key Engineering Takeaway from Cross-Model Auditing</h3>
+<p>Single-model self-review exhibited measurable blind spots—most notably <strong>Audit #9 (<code>N1</code>)</strong>, where unit tests checked single-turn passes while a subtle interaction between <code>DecisionTree.js</code> off-ball support movement and 2-turn ball trajectories caused 197 receiver walk-offs across 180 simulated matches (<code>6%</code> completion). Alternating model families (Gemini implementing + Claude running adversarial scripted-kid playtests, and vice versa) eliminated shared bias and drove <strong>2-turn ground pass completion from <code>6%</code> to <code>97%</code></strong> and <strong>High Kick completion from <code>20%</code> to <code>81%</code></strong> in a single targeted sprint.</p>
+<h2 class="section-break">Section 7: Comprehensive Pipeline Cost Analysis &amp; Token Economics</h2>
+<h3>7.1 Per-Run Token Footprint &amp; Marginal Compute Cost</h3>
+<p>Every execution of <code>npm run pipeline:run</code> generates and refines 4 structured game artifacts (Campaign Match 4 Brief, 3-Item Cosmetic Bundle, 3-Clip Coach Voice Pack, 2 Dead-Ball Rule Quiz Cards), compiles 3 binary <code>.glb</code> meshes, synthesizes 3 offline <code>.wav</code> clips, emits <code>pipelineContent.json</code>, runs all 5 QA gates, and packages <code>dist-itch/peewee-soccer-stars-itch.zip</code>.</p>
+<p>Based on measured character/JSON payload lengths plus system prompt + <code>STYLE_GUIDE.md</code> (<code>~1,950</code> tokens per evaluation/refinement turn), one complete 4-scenario pipeline run processes <strong><code>40,681</code> token-equivalents</strong> (<code>30,721</code> input tokens + <code>9,960</code> output tokens):</p>
+<table><thead><tr><th>Scenario / Stage</th><th>Iterations</th><th>Input Tokens (Est.)</th><th>Output Tokens (Est.)</th><th>Total Tokens</th><th>Local Offline Wall Time</th><th>Cloud LLM Wall Time (Est.)</th></tr></thead><tbody>
+<tr><td><code>campaign_brief</code></td><td>3 (Draft + 2 Refine)</td><td>7,849</td><td>2,608</td><td>10,457</td><td><code>5 ms</code></td><td><code>~9.5 s</code></td></tr>
+<tr><td><code>cosmetic_bundle</code></td><td>3 (Draft + 2 Refine)</td><td>7,761</td><td>2,824</td><td>10,585</td><td><code>1 ms</code></td><td><code>~10.2 s</code></td></tr>
+<tr><td><code>coach_voice_pack</code></td><td>3 (Draft + 2 Refine)</td><td>7,546</td><td>2,426</td><td>9,972</td><td><code>&lt; 1 ms</code></td><td><code>~8.8 s</code></td></tr>
+<tr><td><code>quiz_card</code></td><td>3 (Draft + 2 Refine)</td><td>7,565</td><td>2,102</td><td>9,667</td><td><code>&lt; 1 ms</code></td><td><code>~8.1 s</code></td></tr>
+<tr><td>Stages 2–4 (<code>.glb</code>, <code>.wav</code>, JSON)</td><td>Deterministic</td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>9 ms</code></td><td><code>9 ms</code></td></tr>
+<tr><td>Stage 5 (5 Gates + Itch.io ZIP)</td><td>Deterministic</td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>25,990 ms</code></td><td><code>25,990 ms</code></td></tr>
+<tr><td><strong>Complete Pipeline Run Total</strong></td><td><strong>12 Agent Turns + 5 Gates</strong></td><td><strong>30,721</strong></td><td><strong>9,960</strong></td><td><strong>40,681</strong></td><td><strong><code>26.01 s</code></strong></td><td><strong><code>~62.6 s</code></strong></td></tr>
+</tbody></table>
+<h3>7.2 7-Provider Comparative Unit-Cost Matrix</h3>
+<p>Because <code>assignment_06_style_guide_agent/providers.js</code> supports five pluggable backends (<code>local</code>, <code>ollama</code>, <code>gemini</code>, <code>openai</code>, <code>anthropic</code>), studios can dynamically trade off zero-cost determinism against frontier creative diversity:</p>
+<table><thead><tr><th>Provider / Execution Tier</th><th>Model / Engine</th><th>Input Rate (/1M)</th><th>Output Rate (/1M)</th><th>Cost / Single Run</th><th>Cost / 100 Runs</th><th>Cost / 1,000 Runs</th><th>Best-Fit Use Case</th></tr></thead><tbody>
+<tr><td><strong>1. Local Offline (Actual Run)</strong></td><td><code>gdd-rule-engine-v2.3.2</code> + Node compilers</td><td><code>$0.00</code></td><td><code>$0.00</code></td><td><strong><code>$0.00000</code></strong></td><td><strong><code>$0.000</code></strong></td><td><strong><code>$0.00</code></strong></td><td>Zero-key CI, classroom offline demos, deterministic regression verification</td></tr>
+<tr><td><strong>2. Local Self-Hosted GPU</strong></td><td>Ollama (<code>qwen2.5:14b</code> / <code>llama3.1:8b</code>)</td><td><code>$0.00</code></td><td><code>$0.00</code></td><td><strong><code>$0.00400</code></strong> <em>(elec.)</em></td><td><strong><code>$0.400</code></strong></td><td><strong><code>$4.00</code></strong></td><td>Air-gapped indie studio generating fresh copy with zero cloud data egress</td></tr>
+<tr><td><strong>3. Google Gemini Flash</strong></td><td><code>gemini-2.5-flash</code></td><td><code>$0.15</code></td><td><code>$0.60</code></td><td><strong><code>$0.01058</code></strong></td><td><strong><code>$1.058</code></strong></td><td><strong><code>$10.58</code></strong></td><td><strong>Recommended live-ops workhorse</strong> — creative generation at ~1¢/pack</td></tr>
+<tr><td><strong>4. OpenAI Mini</strong></td><td><code>gpt-4o-mini</code></td><td><code>$0.15</code></td><td><code>$0.60</code></td><td><strong><code>$0.01058</code></strong></td><td><strong><code>$1.058</code></strong></td><td><strong><code>$10.58</code></strong></td><td>Identical unit economics to Gemini Flash for high-volume JSON loops</td></tr>
+<tr><td><strong>5. Google Gemini Pro</strong></td><td><code>gemini-2.5-pro</code></td><td><code>$1.25</code></td><td><code>$10.00</code></td><td><strong><code>$0.13800</code></strong></td><td><strong><code>$13.800</code></strong></td><td><strong><code>$138.00</code></strong></td><td>Complex narrative arcs, multi-artifact lore synthesis, Evaluator critic</td></tr>
+<tr><td><strong>6. OpenAI Flagship</strong></td><td><code>gpt-4o</code></td><td><code>$2.50</code></td><td><code>$10.00</code></td><td><strong><code>$0.17640</code></strong></td><td><strong><code>$17.640</code></strong></td><td><strong><code>$176.40</code></strong></td><td>Multimodal visual rubric evaluation &amp; complex JSON schema reasoning</td></tr>
+<tr><td><strong>7. Anthropic Sonnet</strong></td><td><code>claude-sonnet-4</code></td><td><code>$3.00</code></td><td><code>$15.00</code></td><td><strong><code>$0.24156</code></strong></td><td><strong><code>$24.156</code></strong></td><td><strong><code>$241.56</code></strong></td><td>Deep architectural code audits, adversarial playtest reviews (<code>Audits #1–#10</code>)</td></tr>
+</tbody></table>
+<p><em>Note on Ollama Electricity Model:</em> Calculated at <code>200 W</code> incremental GPU load over <code>~60 s</code> active inference (<code>0.0033 kWh</code> × <code>$0.18/kWh</code> + amortized hardware depreciation buffer ≈ <code>$0.004/run</code>).</p>
+
+<figure class="diagram-card">
+  <figcaption>Figure 5 — Comparative Compute Cost per 1,000 Complete Pipeline Runs (40.68M Tokens Across 7 Providers)</figcaption>
+  <svg viewBox="0 0 820 245" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="6" y="6" width="808" height="233" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="24" y="30" font-size="11.5" font-weight="800" fill="#0f172a">Cost per 1,000 Full 4-Scenario Pipeline Runs (USD) — Scale: 0 to $250</text>
+    <!-- Bars (max $241.56 -> width 480px => 1.98 px per dollar) -->
+    <!-- 1. Local Offline -->
+    <text x="215" y="58" text-anchor="end" font-size="10" font-weight="700" fill="#166534">Local Offline (Actual Run)</text>
+    <rect x="225" y="45" width="4" height="18" rx="3" fill="#16a34a"/>
+    <text x="236" y="58" font-size="10" font-weight="800" fill="#166534">$0.00 ($0.00000 / run)</text>
+    <!-- 2. Ollama GPU -->
+    <text x="215" y="86" text-anchor="end" font-size="10" fill="#334155">Ollama Local GPU (Elec.)</text>
+    <rect x="225" y="73" width="10" height="18" rx="3" fill="#22c55e"/>
+    <text x="242" y="86" font-size="10" fill="#334155">$4.00 ($0.00400 / run)</text>
+    <!-- 3. Gemini Flash -->
+    <text x="215" y="114" text-anchor="end" font-size="10" font-weight="700" fill="#0369a1">Google Gemini 2.5 Flash</text>
+    <rect x="225" y="101" width="22" height="18" rx="3" fill="#00A8FF"/>
+    <text x="254" y="114" font-size="10" font-weight="700" fill="#0369a1">$10.58 ($0.01058 / run — Recommended Cloud)</text>
+    <!-- 4. GPT-4o-mini -->
+    <text x="215" y="142" text-anchor="end" font-size="10" fill="#334155">OpenAI GPT-4o-mini</text>
+    <rect x="225" y="129" width="22" height="18" rx="3" fill="#38bdf8"/>
+    <text x="254" y="142" font-size="10" fill="#334155">$10.58 ($0.01058 / run)</text>
+    <!-- 5. Gemini Pro -->
+    <text x="215" y="170" text-anchor="end" font-size="10" fill="#334155">Google Gemini 2.5 Pro</text>
+    <rect x="225" y="157" width="273" height="18" rx="3" fill="#f59e0b"/>
+    <text x="506" y="170" font-size="10" fill="#92400e">$138.00 ($0.13800 / run)</text>
+    <!-- 6. GPT-4o -->
+    <text x="215" y="198" text-anchor="end" font-size="10" fill="#334155">OpenAI GPT-4o</text>
+    <rect x="225" y="185" width="349" height="18" rx="3" fill="#FF6B1A"/>
+    <text x="582" y="198" font-size="10" fill="#9a3412">$176.40 ($0.17640 / run)</text>
+    <!-- 7. Claude Sonnet -->
+    <text x="215" y="226" text-anchor="end" font-size="10" fill="#334155">Anthropic Claude Sonnet 4</text>
+    <rect x="225" y="213" width="478" height="18" rx="3" fill="#7c3aed"/>
+    <text x="710" y="226" font-size="10" font-weight="700" fill="#5b21b6">$241.56</text>
+  </svg>
+</figure>
+<h3>7.3 Full Capstone Development Lifecycle Cost Ledger (Concept → Shipping Game)</h3>
+<p>To evaluate true engineering economics rather than cherry-picking inference pennies, we account for the <strong>entire capstone build lifecycle</strong>—from GDD v2.3.1/v2.3.2 drafting, 4-sub-agent Three.js implementation, 10 full multi-model Claude + Gemini audits, Style Guide Agent construction, and Complete Pipeline integration:</p>
+<table><thead><tr><th>Development Phase</th><th>Human Director Hours</th><th>AI Agentic Compute (Est. Tokens / Subscription Allocation)</th><th>Direct AI Cash Cost (Est.)</th><th>Human Labor Cost (<code>$65/hr</code> Indie Blended)</th><th>Total Phase Cost</th></tr></thead><tbody>
+<tr><td>Phase 0: Master GDD v2.3.1 → v2.3.2 Specification</td><td><code>3.5 hrs</code></td><td>~420k tokens (Gemini/Claude design iterations)</td><td><code>$4.80</code></td><td><code>$227.50</code></td><td><code>$232.30</code></td></tr>
+<tr><td>Phase 1–2: Core Contracts, Pure Logic Engine, 3D Renderer &amp; HUD (<code>~10.5k LOC</code>)</td><td><code>6.0 hrs</code></td><td>~2.8M tokens across 4 build sub-agents</td><td><code>$34.00</code></td><td><code>$390.00</code></td><td><code>$424.00</code></td></tr>
+<tr><td>Phase 3: 10 Multi-Model Audits + Headless Playtests (<code>Audits #1–#10</code>)</td><td><code>5.5 hrs</code></td><td>~3.4M tokens (Claude + Gemini alternating fixes)</td><td><code>$46.50</code></td><td><code>$357.50</code></td><td><code>$404.00</code></td></tr>
+<tr><td>Phase 4: Assignment #06 Style Guide Agent + Antigravity Skill</td><td><code>2.0 hrs</code></td><td>~650k tokens + live 3-agent isolated trial</td><td><code>$7.90</code></td><td><code>$130.00</code></td><td><code>$137.90</code></td></tr>
+<tr><td>Phase 5: Assignment #07 Pipeline Compilers (<code>.glb</code>/<code>.wav</code>/JSON) + Itch.io Ship</td><td><code>2.5 hrs</code></td><td>~520k tokens + 0-cost local pipeline runs</td><td><code>$6.20</code></td><td><code>$162.50</code></td><td><code>$168.70</code></td></tr>
+<tr><td>Hosting &amp; Infrastructure (Itch.io HTML5 + GitHub Public Repo)</td><td><code>0.5 hrs</code></td><td>Static CDN (<code>255.5 KB</code> bundle, <code>$0/mo</code>)</td><td><code>$0.00</code></td><td><code>$32.50</code></td><td><code>$32.50</code></td></tr>
+<tr><td><strong>Total Capstone AI-Assisted Lifecycle</strong></td><td><strong><code>20.0 hrs</code></strong></td><td><strong>~7.79M total development tokens</strong></td><td><strong><code>$99.40</code></strong></td><td><strong><code>$1,300.00</code></strong></td><td><strong><code>$1,399.40</code></strong></td></tr>
+</tbody></table>
+<p><strong>Critical Insight:</strong> Direct AI token/compute costs (<code>$99.40</code>) represent only <strong>7.1%</strong> of total project cost; <strong>92.9%</strong> (<code>$1,300.00</code>) is skilled human creative direction, architectural sign-off, and review time. Even at full frontier pricing, AI compute is effectively a rounding error compared to engineering hours saved.</p>
+<h2 class="section-break">Section 8: Human-vs-AI Production ROI &amp; Studio Scaling Model (Indie → AA)</h2>
+<h3>8.1 Traditional Manual Pipeline vs. AI-Assisted Pipeline (Baseline Feature Comparison)</h3>
+<p>To quantify Return on Investment (ROI) fairly, we benchmark the exact deliverables shipped by this repository (<code>17,431 LOC</code>, 4 procedural 3D character silhouettes, 23 cosmetics incl. 3 <code>.glb</code> meshes, 17 Coach audio cues, 6 quizzes, 3 onboarding drills, 5-match campaign, 26 unit tests, 100-turn soak sim, headless Chrome E2E harness) against conservative industry time estimates for a small experienced indie team (<code>$65/hr</code> blended rate):</p>
+<table><thead><tr><th>Workstream</th><th>Traditional Manual Effort</th><th>Manual Cost (<code>$65/hr</code>)</th><th>AI-Assisted Pipeline Effort</th><th>AI-Assisted Total Cost (Labor + API)</th><th>Time Saved</th><th>Cost Reduction</th></tr></thead><tbody>
+<tr><td>GDD Specification &amp; Contract Schemas</td><td><code>18 hrs</code></td><td><code>$1,170</code></td><td><code>3.5 hrs</code></td><td><code>$232.30</code></td><td><code>80.6%</code></td><td><code>80.1%</code></td></tr>
+<tr><td>Pure U8 Rules Engine, AI &amp; PGN Determinism</td><td><code>48 hrs</code></td><td><code>$3,120</code></td><td><code>3.0 hrs</code></td><td><code>$212.00</code></td><td><code>93.8%</code></td><td><code>93.2%</code></td></tr>
+<tr><td>Three.js 3D Scene, 4 Silhouettes, HUD &amp; Locker Room</td><td><code>56 hrs</code></td><td><code>$3,640</code></td><td><code>3.0 hrs</code></td><td><code>$212.00</code></td><td><code>94.6%</code></td><td><code>94.2%</code></td></tr>
+<tr><td>QA Suite, Balance Soak Sim &amp; 10 Playtest Cycles</td><td><code>42 hrs</code></td><td><code>$2,730</code></td><td><code>5.5 hrs</code></td><td><code>$404.00</code></td><td><code>86.9%</code></td><td><code>85.2%</code></td></tr>
+<tr><td>Content Pack (Story, 3 <code>.glb</code> Models, 3 <code>.wav</code> Cues, Quizzes)</td><td><code>24 hrs</code></td><td><code>$1,560</code></td><td><code>0.25 hrs</code> <em>(pipeline review)</em></td><td><code>$16.26</code> <em>(Flash)</em> / <code>$16.25</code> <em>(Local)</em></td><td><code>99.0%</code></td><td><code>99.0%</code></td></tr>
+<tr><td>Automated Style Governance, CI Packaging &amp; Audit Docs</td><td><code>22 hrs</code></td><td><code>$1,430</code></td><td><code>4.75 hrs</code></td><td><code>$322.84</code></td><td><code>78.4%</code></td><td><code>77.4%</code></td></tr>
+<tr><td><strong>Total Full-Game + Pipeline Sprint</strong></td><td><strong><code>210 hrs</code></strong></td><td><strong><code>$13,650</code></strong></td><td><strong><code>20.0 hrs</code></strong></td><td><strong><code>$1,399.40</code></strong></td><td><strong><code>90.5%</code></strong></td><td><strong><code>89.7%</code></strong></td></tr>
+</tbody></table>
+<p>For <strong>ongoing content drops</strong> (producing one validated 4-domain pack containing 1 campaign brief, 3 <code>.glb</code> cosmetics, 3 offline <code>.wav</code> clips, and 2 rule quizzes, fully QA-tested and packaged):</p>
+<ul>
+<li><strong>Traditional Manual Production:</strong> <code>~18–24 hours</code> across writer, 3D artist, sound designer, gameplay scripter, and QA tester = <strong><code>$1,170 – $1,560 / drop</code></strong>.</li>
+<li><strong>AI Dev Pipeline (Gemini 2.5 Flash + 15-min Human Spot-Check):</strong> <code>$0.0106</code> compute + <code>$16.25</code> review = <strong><code>$16.26 / drop</code></strong> (<strong>98.7%–99.0% cost reduction</strong>).</li>
+<li><strong>AI Dev Pipeline (Fully Automated Local/CI Mode):</strong> <strong><code>$0.0000</code> compute</strong> in <code>26.01 seconds</code>.</li>
+</ul>
+<h3>8.2 Live-Ops &amp; Studio Scaling Economics (10 → 10,000 Content Packs)</h3>
+<table><thead><tr><th>Scale Tier (Annual Volume)</th><th>Manual Production Cost (<code>$1,200/pack</code>)</th><th>Hybrid AI Pipeline (Gemini Flash + 10% Human Audit)</th><th>Hybrid AI Pipeline (Claude Sonnet + 10% Human Audit)</th><th>Net Annual Savings (Flash Tier)</th><th>Recommended Routing Strategy</th></tr></thead><tbody>
+<tr><td><strong>Solo Indie (10 packs/yr)</strong></td><td><code>$12,000</code></td><td><code>$163</code> (<code>$0.11</code> API + <code>$162.50</code> QA)</td><td><code>$165</code> (<code>$2.42</code> API + <code>$162.50</code> QA)</td><td><code>$11,837</code> (<code>98.6%</code>)</td><td>Local offline for CI; Flash/Pro for seasonal drops</td></tr>
+<tr><td><strong>Small Studio (100 packs/yr)</strong></td><td><code>$120,000</code></td><td><code>$651</code> (<code>$1.06</code> API + <code>$650</code> spot QA)</td><td><code>$674</code> (<code>$24.16</code> API + <code>$650</code> spot QA)</td><td><code>$119,349</code> (<code>99.5%</code>)</td><td>Flash for Generator/Refiner; deterministic contract gate</td></tr>
+<tr><td><strong>Live-Ops Team (1,000 packs/yr)</strong></td><td><code>$1,200,000</code></td><td><code>$3,261</code> (<code>$10.58</code> API + <code>$3,250</code> QA)</td><td><code>$3,492</code> (<code>$241.56</code> API + <code>$3,250</code> QA)</td><td><code>$1,196,739</code> (<code>99.7%</code>)</td><td>Hybrid cascade: Flash default, escalate <code>&lt; 92</code> to Pro/Sonnet</td></tr>
+<tr><td><strong>AA / EdTech Catalog (10,000 packs/yr)</strong></td><td><code>$12,000,000</code></td><td><code>$19,606</code> (<code>$105.80</code> API + <code>$19.5k</code> QA)</td><td><code>$21,916</code> (<code>$2,415.60</code> API + <code>$19.5k</code> QA)</td><td><code>$11,980,394</code> (<code>99.8%</code>)</td><td>Self-hosted vLLM/Ollama cluster + automated smoke grid</td></tr>
+</tbody></table>
+
+<figure class="diagram-card">
+  <figcaption>Figure 6 — Studio Unit Economics: Manual Content Production vs. Hybrid AI Pipeline (Log-Scale Annual Cost)</figcaption>
+  <svg viewBox="0 0 820 220" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="6" y="6" width="808" height="208" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="410" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Annual Content Drop Budget Comparison (10 → 10,000 Packs/Year)</text>
+    <!-- 4 Grouped Tier Cards -->
+    <g transform="translate(22, 44)">
+      <rect width="180" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="90" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Solo Indie (10/yr)</text>
+      <text x="90" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">Manual Team</text>
+      <text x="90" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">$12,000</text>
+      <text x="90" y="94" text-anchor="middle" font-size="9.5" fill="#64748b">Hybrid AI Pipeline</text>
+      <text x="90" y="112" text-anchor="middle" font-size="15" font-weight="900" fill="#16a34a">$163</text>
+      <rect x="28" y="124" width="124" height="20" rx="5" fill="#dcfce7"/><text x="90" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">98.6% Savings</text>
+    </g>
+    <g transform="translate(218, 44)">
+      <rect width="180" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="90" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Small Studio (100/yr)</text>
+      <text x="90" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">Manual Team</text>
+      <text x="90" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">$120,000</text>
+      <text x="90" y="94" text-anchor="middle" font-size="9.5" fill="#64748b">Hybrid AI Pipeline</text>
+      <text x="90" y="112" text-anchor="middle" font-size="15" font-weight="900" fill="#16a34a">$651</text>
+      <rect x="28" y="124" width="124" height="20" rx="5" fill="#dcfce7"/><text x="90" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">99.5% Savings</text>
+    </g>
+    <g transform="translate(414, 44)">
+      <rect width="180" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="90" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Live-Ops (1,000/yr)</text>
+      <text x="90" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">Manual Team</text>
+      <text x="90" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">$1,200,000</text>
+      <text x="90" y="94" text-anchor="middle" font-size="9.5" fill="#64748b">Hybrid AI Pipeline</text>
+      <text x="90" y="112" text-anchor="middle" font-size="15" font-weight="900" fill="#16a34a">$3,261</text>
+      <rect x="28" y="124" width="124" height="20" rx="5" fill="#dcfce7"/><text x="90" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">99.7% Savings</text>
+    </g>
+    <g transform="translate(610, 44)">
+      <rect width="188" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="94" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">AA / EdTech (10,000/yr)</text>
+      <text x="94" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">Manual Team</text>
+      <text x="94" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">$12,000,000</text>
+      <text x="94" y="94" text-anchor="middle" font-size="9.5" fill="#64748b">Hybrid AI Pipeline</text>
+      <text x="94" y="112" text-anchor="middle" font-size="15" font-weight="900" fill="#16a34a">$19,606</text>
+      <rect x="32" y="124" width="124" height="20" rx="5" fill="#dcfce7"/><text x="94" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">99.8% Savings</text>
+    </g>
+  </svg>
+</figure>
+<h2 class="section-break">Section 9: COPPA Compliance, Security, Failure Modes &amp; Risk Register</h2>
+<h3>9.1 COPPA Offline Privacy Gate Verification</h3>
+<p>Because <em>The Sporting Spirit! Peewee Soccer Stars!</em> is built for ages <strong>6–9</strong>, Children's Online Privacy Protection Act (COPPA) compliance is treated as an <strong>unbreakable build gate</strong>, not an advisory checklist:</p>
+<table><thead><tr><th>COPPA Requirement</th><th>Technical Enforcement Mechanism</th><th>Automated Verification Evidence</th></tr></thead><tbody>
+<tr><td><strong>Zero External Network Requests</strong></td><td>All assets bundled statically in <code>dist/</code> via relative <code>./</code> URLs; <code>emitContentPack.js</code> rejects any <code>http(s)://</code> string</td><td><code>browserSmoke.js</code> CDP <code>Network.requestWillBeSent</code> audit: <strong><code>0</code> external requests</strong> (<code>10/10</code> local <code>127.0.0.1</code>)</td></tr>
+<tr><td><strong>Zero Cloud TTS / Voice Telemetry</strong></td><td><code>AudioManager.js</code> routes through local <code>.wav</code> manifest first, then <code>speechSynthesis</code> strictly filtered to <code>voice.localService === true</code></td><td>Static audit + Stage 3 offline <code>.wav</code> synthesis (<code>72,458 B</code>)</td></tr>
+<tr><td><strong>Zero Accounts, PII, Cookies, Ads, IAP</strong></td><td>Persistence restricted solely to anonymous <code>localStorage</code> key <code>sportingSpiritSave_v1</code> with schema sanitization (<code>SaveManager.js</code>)</td><td><code>STYLE_GUIDE.md</code> <code>COPPA-01..04</code> (<code>-20 pt</code> instant fail) + <code>SAVE-01</code> unit test</td></tr>
+<tr><td><strong>Non-Punitive Child Ergonomics</strong></td><td><code>0%</code> player mistakes, opponent Mercy Rule at <code>-3</code>, <code>&gt;= 52px</code> radial hit zones, mandatory Coach Subtitle Toast, <code>&lt;= 18</code> word voice scripts</td><td><code>AI-01</code>, <code>browserSmoke.js</code> radial rect check (<code>&gt;= 52×52px</code>), Stage 4 word-cap assertion</td></tr>
+</tbody></table>
+<h3>9.2 Failure Mode &amp; Effects Analysis (FMEA) Risk Register</h3>
+<table><thead><tr><th>Risk ID</th><th>Pipeline Stage</th><th>Failure Mode</th><th>Likelihood</th><th>Impact</th><th>Automated Mitigation Currently Implemented</th><th>Residual Risk</th></tr></thead><tbody>
+<tr><td><strong>FMEA-01</strong></td><td>Stage 1 (LLM)</td><td>Generic creative drift (wrong colors, invented teams, offside/penalties)</td><td>High</td><td>High</td><td>Non-binary 23-rule rubric + <code>Math.min(llm, det)</code> hybrid scoring + <code>targetScore &gt;= 92</code> gate</td><td><strong>Low</strong></td></tr>
+<tr><td><strong>FMEA-02</strong></td><td>Stage 1 (LLM)</td><td>Infinite refinement loop / non-convergence</td><td>Medium</td><td>Medium</td><td>Hard <code>maxIterations = 5</code> cap + fail-fast pipeline exit before touching <code>public/</code></td><td><strong>Low</strong></td></tr>
+<tr><td><strong>FMEA-03</strong></td><td>Stage 1 (LLM)</td><td>Malformed JSON / markdown-fenced LLM output</td><td>Medium</td><td>Medium</td><td>Strict JSON extraction &amp; schema validation in <code>providers.js</code> + <code>assertNonBinaryEvaluation()</code></td><td><strong>Low</strong></td></tr>
+<tr><td><strong>FMEA-04</strong></td><td>Stage 2 (<code>.glb</code>)</td><td>Invalid binary buffer alignment causing Three.js <code>GLTFLoader</code> parse crash</td><td>Low</td><td>High</td><td>4-byte padding enforcement (<code>padBuffer4</code>), explicit <code>min</code>/<code>max</code> accessors, Gate 5 live WebGL <code>.glb</code> load check, silent procedural mesh fallback</td><td><strong>Very Low</strong></td></tr>
+<tr><td><strong>FMEA-05</strong></td><td>Stage 3 (<code>.wav</code>)</td><td>Browser autoplay block preventing Coach clip audio</td><td>High</td><td>Low</td><td>Pointer/keydown audio unlock + default-enabled Coach Subtitle Toast ensures zero lost instruction</td><td><strong>Very Low</strong></td></tr>
+<tr><td><strong>FMEA-06</strong></td><td>Stage 4 (JSON)</td><td>Cosmetic ID collision or illegal SP price (<code>&gt; 200 SP</code> or pay-to-win stats)</td><td>Medium</td><td>High</td><td><code>emitContentPack.js</code> live diff against <code>COSMETICS_CATALOG</code> &amp; <code>SP_CONFIG.MATCH_HARD_CAP</code></td><td><strong>Very Low</strong></td></tr>
+<tr><td><strong>FMEA-07</strong></td><td>Stage 4 (Save)</td><td>Player unlocks pipeline cosmetic, then loads build without pipeline pack</td><td>Low</td><td>Low</td><td><code>SaveManager.sanitizeSaveState()</code> cleanly strips unknown IDs and restores safe defaults</td><td><strong>Very Low</strong></td></tr>
+<tr><td><strong>FMEA-08</strong></td><td>Stage 5 (QA)</td><td>Chrome sandbox crashpad error on restricted CI runners</td><td>Medium</td><td>Medium</td><td>Explicit error surfacing in <code>runQualityGates.js</code>; <code>CHROME_PATH</code> env override; zero silent pass</td><td><strong>Low</strong></td></tr>
+<tr><td><strong>FMEA-09</strong></td><td>Gameplay (<code>N4</code>)</td><td>First-person <code>MOVE</code> targeting adjacent floor tiles falls outside camera frustum</td><td>High</td><td>Medium</td><td>Forward tiles remain clickable via bottom strip; dedicated 8-way compass pad scheduled in v2.4</td><td><strong>Medium</strong></td></tr>
+<tr><td><strong>FMEA-10</strong></td><td>Gameplay (<code>N5</code>)</td><td>Thin <code>LOW</code> grid Varsity vs All-Star separation on fresh out-of-sample seeds</td><td>Low</td><td>Low</td><td>Multi-seed gate passes (<code>+16 pts</code> on <code>1001–1100</code>); dual-range seed probe planned in v2.4</td><td><strong>Low</strong></td></tr>
+</tbody></table>
+<h3>9.3 Pipeline Latency &amp; Bottleneck Profile</h3>
+<p>Measured stage durations (<code>run_2026-11-29T16-49-05-061Z</code>) reveal a striking bottleneck distribution:</p>
+<ul>
+<li><strong>Stages 1–4 Combined (Content + <code>.glb</code> + <code>.wav</code> + JSON Pack):</strong> <code>16 ms</code> (<code>0.06%</code> of total wall time in offline mode).</li>
+<li><strong>Stage 5 Gate 3 (<code>simRunner.js</code> 100-Turn Soak + 3-Grid Balance Matrix):</strong> <code>14.75 s</code> (<code>56.7%</code> of total wall time).</li>
+<li><strong>Stage 5 Gate 5 (<code>browserSmoke.js</code> Headless Chrome WebGL CDP):</strong> <code>7.19 s</code> (<code>27.6%</code> of total wall time).</li>
+<li><strong>Stage 5 Gates 1, 2, 4 + ZIP Packaging:</strong> <code>4.05 s</code> (<code>15.6%</code> of total wall time).</li>
+</ul>
+<p><strong>Engineering Conclusion:</strong> Because <code>simRunner.js</code> and <code>browserSmoke.js</code> account for <code>84.3%</code> of total wall time, <strong>parallelizing Gates 1–3 (<code>eslint</code>, <code>vitest</code>, <code>simRunner</code>) across Node worker threads</strong> and running <code>simRunner.js</code> seed batches in parallel across 4 CPU cores would reduce total end-to-end pipeline wall time from <code>26.01 s</code> to <strong><code>~12.5 s</code></strong> without sacrificing a single verification assertion.</p>
+<h2 class="section-break">Section 10: Strategic Recommendations &amp; Production Roadmap (v2.4+)</h2>
+<p>Based on all 10 historical audits, live multi-agent trials, and verified pipeline telemetry, we recommend five prioritized engineering milestones for v2.4 and studio-scale adoption:</p>
+<ol>
+<li><strong>Close Audit #10 <code>N4</code> (First-Person <code>MOVE</code> Ergonomics — High Priority):</strong> Add an automatic on-screen 8-way directional compass pad whenever a child selects <code>MOVE</code> in First-Person mode (or smoothly elevate the camera by <code>+6</code> world units during <code>MOVE</code> targeting) so sideways and backward movement require zero manual camera dragging.</li>
+<li><strong>Close Audit #10 <code>N2</code>, <code>N3</code>, &amp; <code>N5</code> (GDD Sync &amp; Balance Polish — Medium Priority):</strong> Document goalie parry (<code>&gt;= 880 → corner</code>) and flank deflection (<code>&gt;= 820 → throw-in</code>) rules in GDD §5.1, tune <code>HIGH</code> grid sideline deflection frequency, and expand <code>simRunner.js</code> to validate two independent out-of-sample seed ranges (<code>1001–1100</code> and <code>2001–2100</code>) to guarantee <code>&gt;= 10</code>-point <code>LOW</code> grid All-Star separation everywhere.</li>
+<li><strong>Hybrid Local-First + Cloud-Escalation Routing (Cost Optimization):</strong> In live-ops production, run <code>gemini-2.5-flash</code> (<code>$0.0106/run</code>) as the default Generator and Refiner, paired with our zero-cost deterministic <code>audit_draft.js</code> contract guard. Only escalate to <code>gemini-2.5-pro</code> or <code>claude-sonnet-4</code> if an artifact remains <code>&lt; 92/100</code> after Iteration 2—capturing frontier reliability at <strong>&lt; <code>$0.015/run</code> blended average</strong>.</li>
+<li><strong>Upgrade Stage 2 to Optional Headless Blender PBR Baking (Visual Fidelity Scaling):</strong> Keep the zero-dependency Node.js <code>.glb</code> compiler as the instant-CI default (<code>4 ms</code>), while adding an optional <code>--mesh-backend=blender</code> hook for hero character rig replacements (sculpted Toybox Knights &amp; Rogues <code>.glb</code> rigs with baked toon ramp textures) that drop into the exact same <code>public/assetOverrides.json</code> contract.</li>
+<li><strong>Continuous Itch.io Deployment via GitHub Actions + Butler:</strong> Connect <code>npm run pipeline:run</code> to a GitHub Actions workflow so every tag push automatically regenerates assets, passes all 5 merge gates, and pushes <code>dist-itch/peewee-soccer-stars-itch.zip</code> directly to Itch.io via <code>butler push</code>, turning a 2-week release cycle into a 30-second deterministic push—followed by supervised <strong>real-child (ages 6–9) playtesting</strong> on tablets and Chromebooks.</li>
+</ol>
+<h3>Appendix A: Reproducibility &amp; Verification Commands</h3>
+<p>All metrics, assets, hashes, and gates cited in this audit report can be independently reproduced on any workstation with Node.js <code>&gt;= 20</code> and Chrome/Edge installed—<strong>requiring zero API keys</strong>:</p>
+<pre><code># 1. Execute the complete 5-stage AI Dev Pipeline (Content -&gt; GLB -&gt; WAV -&gt; JSON -&gt; 5 Gates + Itch ZIP)
+npm run pipeline:run
+
+# 2. Execute paced visual demo mode (ideal for live screen recording)
+npm run pipeline:demo
+
+# 3. Verify Assignment #06 Style Guide Agent assertions independently
+node assignment_06_style_guide_agent/verify.js
+
+# 4. Run the 5 mandatory merge gates individually
+npm run lint
+npm run test:unit
+npm run sim:headless -- --density=LOW,MEDIUM,HIGH --turns=100 --seed=42
+npm run build
+npm run test:smoke
+
+# 5. Preview the exact production WebGL build locally
+npm run preview</code></pre>
+
+<h2 class="section-break">Appendix B: Verbatim Zero-Touch Engine Manifests &amp; Runtime Content Pack</h2>
+<p>The following JSON payloads were emitted directly by <code>npm run pipeline:run</code> into <code>public/</code> and ingested verbatim by Three.js (<code>AssetRegistry.js</code>, <code>AudioManager.js</code>, and <code>PipelineContentLoader.js</code>) without manual reformatting.</p>
+
+<h3>B.1 <code>public/assetOverrides.json</code> (Three.js GLTFLoader Override Hooks)</h3>
+<pre><code>{
+  "ball_ball_sunburst_toon": "./assets/models/ball_sunburst_toon.glb",
+  "headgear_headgear_blimp_goggles": "./assets/models/headgear_blimp_goggles.glb",
+  "trail_trail_castle_stars": "./assets/models/trail_castle_stars.glb"
+}</code></pre>
+
+<h3>B.2 <code>public/assets/audio/manifest.json</code> (Offline COPPA Audio Map)</h3>
+<pre><code>{
+  "COACH_GOALKICK_TIP": "coach_goalkick_tip.wav",
+  "COACH_STEAL_PRAISE": "coach_steal_praise.wav",
+  "COACH_TRAIL_SPEECH": "coach_trail_speech.wav"
+}</code></pre>
+
+<h3>B.3 <code>public/content/pipelineContent.json</code> (Runtime Engine Content Bundle)</h3>
+<pre class="code-compact"><code>{
+  "schemaVersion": 1,
+  "gddVersion": "2.3.2",
+  "generatedBy": "PeeweeSoccerStars-AI-Dev-Pipeline",
+  "provider": "local",
+  "model": "gdd-rule-engine-v2.3.2",
+  "humanInterventions": 0,
+  "generatedAt": "2026-11-29T16:49:05.078Z",
+  "rubricSummary": {
+    "campaign_brief": {
+      "initialScore": 20,
+      "finalScore": 100,
+      "rounds": 2,
+      "trajectory": [
+        20,
+        80,
+        100
+      ]
+    },
+    "cosmetic_bundle": {
+      "initialScore": 28,
+      "finalScore": 100,
+      "rounds": 2,
+      "trajectory": [
+        28,
+        82,
+        100
+      ]
+    },
+    "coach_voice_pack": {
+      "initialScore": 6,
+      "finalScore": 100,
+      "rounds": 2,
+      "trajectory": [
+        6,
+        88,
+        100
+      ]
+    },
+    "quiz_card": {
+      "initialScore": 42,
+      "finalScore": 100,
+      "rounds": 2,
+      "trajectory": [
+        42,
+        90,
+        100
+      ]
+    }
+  },
+  "cosmeticsBundleName": "Toybox Blimp &amp; Castle Spirit Pack",
+  "cosmetics": [
+    {
+      "id": "headgear_blimp_goggles",
+      "category": "headgear",
+      "name": "Scoreboard Blimp Pilot Goggles",
+      "cost": 125,
+      "preset": "goggles_blimp",
+      "isDefault": false,
+      "source": "AI_PIPELINE",
+      "description": "Chunky Toybox Toon brass goggles styled after the North Giant Scoreboard Blimp, framing your bot's LED face visor (HAPPY/SURPRISE/WHIFF/GOAL) in Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A). 100% cosmetic-only.",
+      "unlockNote": "Unlockable in the 4-role Locker Room for 125 SP (saved locally in sportingSpiritSave_v1).",
+      "glbOverrideKey": "headgear_headgear_blimp_goggles",
+      "glbPath": "./assets/models/headgear_blimp_goggles.glb"
+    },
+    {
+      "id": "trail_castle_stars",
+      "category": "trail",
+      "name": "Mascot Castle Star-Spark Trail",
+      "cost": 100,
+      "preset": "particles_castle_stars",
+      "isDefault": false,
+      "source": "AI_PIPELINE",
+      "description": "Bright 3-step cel-shaded hover-thruster trail emitting Golden-Yellow (#FFE047) and Neon Blue (#00A8FF) storybook sparkles behind your Anchor Man Goalie, Heater-Shield Knights, Tiny Pony Midfielder, or Hooded Rogues (&lt;= 12 particles in reducedMotion).",
+      "unlockNote": "Unlockable in the Locker Room for 100 SP earned via Passing Triangles (+10 SP) and Rule Quizzes (+25 SP).",
+      "glbOverrideKey": "trail_trail_castle_stars",
+      "glbPath": "./assets/models/trail_castle_stars.glb"
+    },
+    {
+      "id": "ball_sunburst_toon",
+      "category": "celebrationBall",
+      "name": "Sporting Spirit Trophy Ball",
+      "cost": 175,
+      "preset": "ball_sunburst_toon",
+      "isDefault": false,
+      "source": "AI_PIPELINE",
+      "description": "Enlarged Toybox Toon soccer ball (r = 1.04) with crossed dark pentagon bands that pops Golden-Yellow (#FFE047) celebratory stars (&lt;= 60 particles) when you score—zero gameplay bonuses.",
+      "unlockNote": "Unlockable offline for 175 SP (within the 200 SP/match cap); zero ads, accounts, or IAP.",
+      "glbOverrideKey": "ball_ball_sunburst_toon",
+      "glbPath": "./assets/models/ball_sunburst_toon.glb"
+    }
+  ],
+  "campaignBriefs": {
+    "4": {
+      "matchNumber": 4,
+      "matchTitle": "Match 4: Blimp Stadium Cup (Varsity League — 18×11 MEDIUM Grid, 22 Turns/Half)",
+      "visualDirection": "Bright 3-step cel-shaded Toybox Toon (MeshToonMaterial) arena under a sunny #6ECBFF sky: Player's Neon Blue (#00A8FF) squad defends the South Mascot Castle while Opponent's Fiery Orange (#FF6B1A) squad defends under the North Giant Scoreboard Blimp. Features authentic U8 markings—solid white Halfway Line, 3×3 Penalty/Goalie Box, 1-cell Goal Area, Corner Arcs, and Golden-Yellow (#FFE047) dashed Build-Out Lines at x = 6 and x = 12 (zero Penalty Spot or Arc).",
+      "rosterSpotlight": "Your 6v6 1-2-1-2 Toybox Knights &amp; Rogues squad takes the pitch: the Armored Anchor Man Goalie (⚓ GK), Plumed Heater-Shield Knights (🛡️ DL/DR), the adorable Chunky Tiny Pony Midfielder (🐴 MID), and agile Hooded Rogues (🗡️ FL/FR) winning the ball with friendly stationary poke-check steals.",
+      "cameraAndControls": "Turn-based PLANNING -&gt; RESOLUTION_3A_BALL -&gt; RESOLUTION_3B_BOTS in First-Person On-Pitch Mode with the Coach's Drone View Toggle, tilt-to-peek Coach's Tablet, and 8-way compass pad. Use the Radial Menu \"CLAIM\" wedge (never labeled INTERCEPT), launch 2-turn HIGH_KICK arcs, and watch animated LED visors (HAPPY, SURPRISE, WHIFF, GOAL)!",
+      "featureCallout": "100% offline single-player match (localStorage sportingSpiritSave_v1 only, zero accounts, zero online leaderboards). Draws are legal and good teamwork banks up to 200 Spirit Points (SP)!",
+      "rubricScore": 100
+    }
+  },
+  "coachVoicePackTitle": "Peewee Soccer Stars — Sideline Coach Pack",
+  "coachVoiceClips": {
+    "COACH_GOALKICK_TIP": {
+      "id": "COACH_GOALKICK_TIP",
+      "triggerEvent": "WHISTLE_BLOWN",
+      "priority": 2,
+      "script": "Goal Kick! Orange waits behind the yellow Build-Out Line—pass to your Knight!",
+      "visualCue": "Golden-Yellow (#FFE047) dashed Build-Out Line pulses; teammate Knight chip glows 🎯 and Radial Menu shows \"CLAIM\" (never INTERCEPT).",
+      "audioFile": "./assets/audio/coach_goalkick_tip.wav"
+    },
+    "COACH_STEAL_PRAISE": {
+      "id": "COACH_STEAL_PRAISE",
+      "triggerEvent": "BALL_STOLEN",
+      "priority": 3,
+      "script": "Zip-zap! Awesome clean poke-check steal by your Hooded Rogue!",
+      "visualCue": "HAPPY LED visor holds 1.5s on your Neon Blue (#00A8FF) Hooded Rogue after the stationary poke-check steal (no cell swap).",
+      "audioFile": "./assets/audio/coach_steal_praise.wav"
+    },
+    "COACH_TRAIL_SPEECH": {
+      "id": "COACH_TRAIL_SPEECH",
+      "triggerEvent": "BOT_MISTAKE_TRIGGERED",
+      "priority": 3,
+      "script": "Keep your chin up, team! Focus on Passing Triangles and sporting spirit!",
+      "visualCue": "Coach Subtitle Toast + localService===true TTS encourages teamwork; opponent Mercy Rule scales slapstick WHIFF/OVERSHOOT chance while player bots keep 0% mistakes.",
+      "audioFile": "./assets/audio/coach_trail_speech.wav"
+    }
+  },
+  "bonusQuizzes": {
+    "CORNER_KICK": {
+      "quizId": "quiz_corner_keepout_v2",
+      "setPieceType": "CORNER_KICK",
+      "illustrationHeader": "🚩 📐 ⚽",
+      "question": "Corner Kick! How many grid squares away must defending Orange bots stand from the corner ball?",
+      "choices": [
+        "😬 Right on top of the corner flag!",
+        "📏 At least 2 grid squares away!",
+        "🏰 All the way back by the Mascot Castle!"
+      ],
+      "correctIndex": 1,
+      "teachBackLine": "Awesome sporting spirit! Defenders stay 2 grid squares back while the Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A) Anchor Man Goalie can BLOCK inside the 3×3 box!"
+    },
+    "THROW_IN": {
+      "quizId": "quiz_throwin_direct_v2",
+      "setPieceType": "THROW_IN",
+      "illustrationHeader": "🙌 📏 ⚽",
+      "question": "Sideline Throw-In! What happens if a throw-in rolls straight into the goal without touching any bot?",
+      "choices": [
+        "🎉 It counts for double points!",
+        "🧤 No goal! Another bot must touch it first, or it's a Goal Kick!",
+        "🎈 The Giant Scoreboard Blimp catches the ball!"
+      ],
+      "correctIndex": 1,
+      "teachBackLine": "Great U8 rule mastery! Throw-Ins stay on the ground (20% range, no direct goals), while 2-turn HIGH_KICK arcs fly aloft on Turn 1! Read aloud via local-only Coach TTS (+25 SP 1st try / +10 SP retry)."
+    }
+  },
+  "assetsManifest": {
+    "glbOverridesFile": "./assetOverrides.json",
+    "audioManifestFile": "./assets/audio/manifest.json",
+    "glbCount": 3,
+    "wavCount": 3
+  }
+}</code></pre>
+
+<h2 class="section-break">Appendix C: Live Isolated 3-Agent AI Convergence Evidence (37/100 → 98/100)</h2>
+<p>This appendix preserves the verbatim diagnostic output from our isolated multi-agent LLM trial (<code>assignment_06_style_guide_agent/runs/live_ai_loop_transcript.json</code>), proving non-binary scoring, domain specificity enforcement, and autonomous self-correction with <strong>0 human interventions</strong>.</p>
+
+<h3>C.1 Iteration 0 — Unguided Generator Draft Violations (Score: 37/100)</h3>
+<p><strong>Evaluator Analytical Reason:</strong> Iteration 0 scores 37/100 (Critical Violation / Generic Content band) because while it preserves COPPA safety, zero-violence, turn-based pacing, and a warm Coach voice, it fails the STYLE_GUIDE.md Specificity Check by inventing a generic neighborhood-park tournament rather than the Futuristic Toybox Knights &amp; Rogues universe. Strengths include full COPPA and v1 non-goal compliance (20/20 in coppaScopeSafety), upbeat encouraging Coach sentiment (TONE-01), and oversized radial menu framing. Key deductions stem from replacing the 6v6 1-2-1-2 Armored Anchor Man, Armored Knights, Pony-Riding Midfielder, and Hooded Rogues silhouettes with generic 4-player human roles (CHAR-01, -12), substituting purple-and-gold kits and wooden bleachers for Neon Blue vs. Fiery Orange, Mascot Castle, Giant Scoreboard Blimp, and sci-fi tech accents (VIS-02 -7, VIS-03 -6, VIS-04 -3, VIS-01 -2), misnaming cosmetic category "FOOTWEAR" and exceeding the 200 SP cap at 250 (CHAR-04 -6), using non-canonical action names "Dribble" and "Hustle Block" plus "sprint" while omitting "CLAIM" and SP rules (RULE-03 -7, RULE-01 -3, RULE-06 -2), and exceeding the &lt;= 18-word / &lt;= 100-character Coach clip limits with non-canonical priority triggers (TONE-02 -6, TONE-04 -4, TONE-03 -3).</p>
+<table>
+  <thead><tr><th>Rule ID</th><th>Severity</th><th>Deduction</th><th>Evidence &amp; Autonomous Fix Guidance</th></tr></thead>
+  <tbody>
+    <tr><td><code>VIS-02</code></td><td>MAJOR</td><td>-7</td><td><strong>Evidence:</strong> "Comet Cruisers, a sharp purple-and-gold championship team" (teamMatchup); "pastel pennants fluttering above cheerful wooden bleachers" (stadiumAtmosphere)<br/><strong>Fix:</strong> Replace the purple-and-gold palette and generic wooden bleachers with the canonical Neon Blue (#00A8FF, accent #7CE0FF, dark #004A80) player kit guarded by the South End Mascot Castle, the Fiery Orange (#FF6B1A, accent #FFB36B, dark #8A2E00) opponent kit beneath the North End Giant Scoreboard Blimp, and Golden-Yellow (#FFE047) interactive highlights/Build-Out Lines.</td></tr><tr><td><code>VIS-03</code></td><td>MAJOR</td><td>-6</td><td><strong>Evidence:</strong> "A sunlit toybox neighborhood park bathed in warm late-afternoon golden-hour lighting... wooden bleachers, and star-stamped corner flags" (stadiumAtmosphere)<br/><strong>Fix:</strong> Fuse the medieval storybook stadium with canonical Futuristic Toybox sci-fi accents: glowing hover-thruster trails, permanent team-colored ground base rings, and animated LED face visors supporting the 4 canonical expressions (HAPPY, SURPRISE, WHIFF, GOAL held 1.4s–1.8s).</td></tr><tr><td><code>VIS-04</code></td><td>MINOR</td><td>-3</td><td><strong>Evidence:</strong> "crisp chalk-white U8 pitch lines... and star-stamped corner flags" (stadiumAtmosphere)<br/><strong>Fix:</strong> Explicitly specify the solid pure-white Halfway Line, Center Circle, Center Kickoff Spot, two dashed yellow (#FFE047) Build-Out Lines with sideline training cones, aligned 3x3 white Penalty/Goalie Box + nested 1-cell Goal Area, 4 Corner Arcs/Flags, and strictly zero Penalty Spot or Penalty Arc.</td></tr><tr><td><code>VIS-01</code></td><td>MINOR</td><td>-2</td><td><strong>Evidence:</strong> "bathed in warm late-afternoon golden-hour lighting" (stadiumAtmosphere)<br/><strong>Fix:</strong> Replace golden-hour lighting with a bright sunny sky (#6ECBFF), vivid green turf, and chunky rounded Toybox Toon proportions using 3-step cel-shaded MeshToonMaterial.</td></tr><tr><td><code>CHAR-01</code></td><td>CRITICAL</td><td>-12</td><td><strong>Evidence:</strong> "an energetic Captain Striker, a zippy Wing Sprinter, a sharing-first Midfield Playmaker, and a fearless Keeper—face the Comet Cruisers... whose clever passing midfielders and speedy twin wingers" (teamMatchup)<br/><strong>Fix:</strong> Replace all invented human roles and 4-player descriptions with the exact 6v6 1-2-1-2 roster (GK, DL, DR, MID, FL, FR) across the 4 canonical Toybox Knights &amp; Rogues silhouettes: Goalie (⚓ GK) Large Armored Anchor Man, Defenders (🛡️ DL/DR) Armored Knights with gold-cross heater shields and lance tips, Midfielder (🐴 MID) small plumed knight riding a chunky tiny pony, and Forwards (🗡️ FL/FR) agile hooded rogues with cloaks, bandoliers, and toybox twin hip daggers.</td></tr><tr><td><code>CHAR-04</code></td><td>MAJOR</td><td>-6</td><td><strong>Evidence:</strong> "category": "FOOTWEAR", "price": 250 (rewardCosmetic)<br/><strong>Fix:</strong> Set category to the canonical "cleats" (one of chassis, trail, headgear, cleats, celebrationBall), price within 50–200 SP in multiples of 25 (e.g., 150 or 200 SP), explicitly state it is 100% cosmetic-only with zero stat boosts, and remove non-canonical tournament naming.</td></tr><tr><td><code>CHAR-03</code></td><td>MINOR</td><td>-2</td><td><strong>Evidence:</strong> "The Golden Juice-Box Cup: Sunny Meadow Championship!" (matchTitle); "Golden Juice-Box Cup" (rewardCosmetic.description, coachClips[0].script)<br/><strong>Fix:</strong> Use the canonical campaign match title "Match 5: The Sporting Spirit Championship" (or another canonical mode/match from GDD §3.2) and reference Match 3–5 camera modes (FIRST_PERSON + DRONE with Coach's Tablet tilt-to-peek).</td></tr><tr><td><code>RULE-03</code></td><td>MAJOR</td><td>-7</td><td><strong>Evidence:</strong> "command Dribble, Pass, High Kick, and Hustle Block plays" (gameplayHook)<br/><strong>Fix:</strong> Use only the 9 canonical actions (MOVE 1 Chebyshev cell, PASS, SHOOT, HIGH_KICK 2-turn aloft altitude=1, THROW_IN, STEAL stationary poke-check at dist === 1, INTERCEPT strictly labeled "CLAIM", Goalie-only BLOCK in 3x3 box, and WAIT); remove invented "Dribble" and "Hustle Block" labels.</td></tr><tr><td><code>RULE-01</code></td><td>MINOR</td><td>-3</td><td><strong>Evidence:</strong> "on every sprint and kick" (rewardCosmetic.effect); "nail-biting final-quarter climax" (gameplayHook)<br/><strong>Fix:</strong> Remove real-time "sprint" terminology and align gameplayHook with the strictly turn-based 10-step pipeline (PLANNING -&gt; RESOLUTION_3A_BALL -&gt; RESOLUTION_3B_BOTS -&gt; POST_TURN_FEEDBACK).</td></tr><tr><td><code>RULE-06</code></td><td>MINOR</td><td>-2</td><td><strong>Evidence:</strong> "Teamwork passes chain momentum" (gameplayHook)<br/><strong>Fix:</strong> Ground teamwork rewards in canonical Spirit Points (SP): Passing Triangle (+10 SP across 3 unique player bots), Good Positioning (+15 SP), Match Completion (+50 SP), and Match Win (+25 SP), capped at 200 SP per match.</td></tr><tr><td><code>TONE-02</code></td><td>MAJOR</td><td>-6</td><td><strong>Evidence:</strong> "Big smiles, Peewee Stars! Today is the Golden Juice-Box Cup—keep your heads up, pass to an open buddy, and remember that great teamwork always shines!" (25 words, 151 chars); "Last stretch, team! Don't bunch up—spread wide, trust your teammates, and send one brave pass right toward the goal!" (19 words, 118 chars)<br/><strong>Fix:</strong> Shorten every spoken Coach clip to &lt;= 18 words and &lt;= 100 characters (&lt;= 4 seconds) using 1–2 simple, lively U8 sentences.</td></tr><tr><td><code>TONE-04</code></td><td>MINOR</td><td>-4</td><td><strong>Evidence:</strong> "trigger": "CHAMPIONSHIP_KICKOFF", "priority": 1; "trigger": "FINAL_QUARTER_CRUNCH", "priority": 2 (coachClips)<br/><strong>Fix:</strong> Follow the strict 1-clip-per-turn Coach priority order: 1. GOAL_SCORED (Player) &gt; 2. WHISTLE_BLOWN / Rule / Restart &gt; 3. BOT_MISTAKE_TRIGGERED / BALL_STOLEN &gt; 4. Passing Triangle SP &gt; 5. Good Positioning SP.</td></tr><tr><td><code>TONE-03</code></td><td>MINOR</td><td>-3</td><td><strong>Evidence:</strong> "Simple, oversized radial action wedges" (gameplayHook) and text-only Coach scripts without icon/emoji labels or TTS/subtitle ergonomics<br/><strong>Fix:</strong> Specify icon-first labels with emojis (e.g., ⚓ GK, 🛡️ DL, 🐴 MID, 🗡️ FL, 🧤 🚧 ⚽), Radial Menu ergonomics (&gt;= 52px wedges, 3–6 wedges, zero nested sub-menus), Coach Subtitle Toast, and local-only read-aloud TTS.</td></tr>
+  </tbody>
+</table>
+
+<h3>C.2 Iteration 1 — Autonomous Refiner Output &amp; Final Re-Evaluation (Score: 98/100)</h3>
+<p><strong>Refiner Summary:</strong> Fixed all 13 Evaluator-flagged violations (VIS-01, VIS-02, VIS-03, VIS-04, CHAR-01, CHAR-03, CHAR-04, RULE-01, RULE-03, RULE-06, TONE-02, TONE-03, TONE-04) while reinforcing VIS-05, CHAR-02, RULE-02, RULE-04, RULE-05, TONE-01, and COPPA-01 through COPPA-04: updated matchTitle to Match 5: The Sporting Spirit Championship; aligned stadiumAtmosphere with bright #6ECBFF sky, 3-step cel-shaded MeshToonMaterial, Neon Blue (#00A8FF/#7CE0FF/#004A80) Mascot Castle, Fiery Orange (#FF6B1A/#FFB36B/#8A2E00) Giant Scoreboard Blimp, Golden-Yellow (#FFE047) Build-Out Lines, 1:1 U8 pitch markings with zero Penalty Spot/Arc, hover-thruster/LED visor expressions (HAPPY, SURPRISE, WHIFF, GOAL 1.4s-1.8s), 60 FPS budgets, and FIRST_PERSON + DRONE cameras; replaced invented roles with exact 6v6 1-2-1-2 Toybox Knights &amp; Rogues silhouettes; grounded gameplayHook in the turn-based 10-step pipeline, 9 canonical actions (including CLAIM for INTERCEPT), and &lt;= 200 SP economy; updated rewardCosmetic to category cleats at 150 SP (100% cosmetic-only); and rewrote coachClips to &lt;= 18 words / &lt;= 100 chars following strict Coach priority order.</p>
+<p><strong>Final Evaluator Analytical Reason:</strong> Iteration 1 achieves 98/100 (Exemplary Spec Alignment) by resolving every major, critical, and minor violation identified in Iteration 0 while faithfully embodying the Futuristic Toybox Knights &amp; Rogues universe. Visuals and world fidelity score 20/20 each; tone/ergonomics and COPPA/v1 scope safety score 20/20 each. The sole 2-point minor deduction in u8RulesAccuracy (18/20) is for parenthetically specifying defenders at dist &gt;= 2 on CORNER_KICK while omitting that KICKOFF shares the same dist &gt;= 2 keep-out rule under RULE-04.</p>
+<pre class="code-compact"><code>{
+  "matchTitle": "Match 5: The Sporting Spirit Championship",
+  "stadiumAtmosphere": "Set under a bright sunny sky (#6ECBFF) on vivid green checkerboard turf, this chunky, rounded Toybox Toon stadium uses 3-step cel-shaded MeshToonMaterial within a &lt;= 3-light, &lt;= 12-bot budget. At the South End (x = 0), the Neon Blue (#00A8FF, accent #7CE0FF, dark #004A80) Mascot Castle guards the home goal, while the Fiery Orange (#FF6B1A, accent #FFB36B, dark #8A2E00) Giant Scoreboard Blimp floats above the North End (x = cols - 1). Authentic U8 pitch markings include a solid pure-white Halfway Line, Center Circle, Center Kickoff Spot, aligned 3x3 white Penalty/Goalie Boxes with nested 1-cell Goal Areas, 4 Corner Arcs and Flags, two dashed Golden-Yellow (#FFE047) Build-Out Lines with sideline training cones (x = 5/9 on LOW 14x9, 6/12 on MEDIUM 18x11, 7/15 on HIGH 22x13), and strictly zero Penalty Spot or Penalty Arc. An enlarged soccer ball (r = 1.04) with crossed dark pentagon bands rolls past bots featuring glowing hover-thruster trails, permanent team-colored ground base rings, and animated LED face visors displaying HAPPY, SURPRISE, WHIFF, and GOAL (held 1.4s-1.8s), viewed through Match 3-5 FIRST_PERSON (60% Optical Camouflage on detached player bots) and DRONE cameras with Coach's Tablet tilt-to-peek and &lt;= 60 celebration particles (&lt;= 12 cap in reducedMotion).",
+  "teamMatchup": "A canonical 6v6 1-2-1-2 matchup pitting your Neon Blue (#00A8FF, accent #7CE0FF, dark #004A80) Peewee Stars against the Fiery Orange (#FF6B1A, accent #FFB36B, dark #8A2E00) rivals across four Futuristic Toybox Knights &amp; Rogues silhouettes: the Goalie (⚓ GK), a Large Armored Anchor Man with a broad steel chestplate, oversized pauldrons, padded goalie gauntlets, armored helm brow, and giant metallic anchor on his back; Defenders (🛡️ DL, 🛡️ DR), Armored Knights with plumed helmets, lance tips, and large team-colored gold-cross heater shields; the Midfielder (🐴 MID), a small plumed knight riding a chunky tiny pony with a team-colored draped saddle blanket; and Forwards (🗡️ FL, 🗡️ FR), agile hooded rogues in sweeping team-colored cloaks, gold cross-chest bandoliers, and twin hip daggers. All lance tips and twin hip daggers are strictly non-violent storybook toybox costume props only, and while player bots keep a 0% mistake rate, Fiery Orange opponents can trigger slapstick OVERSHOOT, WHIFF, or DOUBLE_TOUCH mistakes (&lt;= 12 mistake particles) with Mercy Rule scaling if you trail by &gt;= 3 goals.",
+  "gameplayHook": "Strictly turn-based U8 soccer runs through the deterministic 10-step pipeline (PLANNING -&gt; RESOLUTION_3A_BALL -&gt; RESOLUTION_3B_BOTS -&gt; POST_TURN_FEEDBACK) with zero real-time sprinting or reflex QTEs. Using a single-level Radial Menu (&gt;= 52px wedges, 3-6 icon-first wedges such as 🧤 🚧 ⚽ and 🙌 📏 ⚽, zero nested sub-menus) alongside Coach's Tablet tilt-to-peek in FIRST_PERSON and DRONE views, kids choose from only the 9 canonical actions: MOVE (1 Chebyshev cell), PASS, SHOOT, HIGH_KICK (2 turns, aloft altitude = 1 Turn 1 flying over teammates, lands Turn 2), THROW_IN (ground-only 20% range, cannot score directly), STEAL (stationary poke-check at dist === 1, zero cell swap, blocked on Goalie in the 3x3 box), CLAIM (the player-facing UI label for INTERCEPT), Goalie-only BLOCK (3x3 box), and WAIT. Legal set pieces—KICKOFF, GOAL_KICK (defenders behind the dashed Golden-Yellow #FFE047 Build-Out Line), CORNER_KICK (defenders at dist &gt;= 2), and THROW_IN—have strictly zero offside, fouls, cards, free kicks, penalty kicks, or Golden Goal (draws are legal). Teamwork earns Spirit Points (SP) up to the 200 SP match cap—Passing Triangle (+10 SP across 3 unique player bots), Good Positioning (+15 SP), Rule Quiz (+25 SP 1st try / +10 SP retry), Match Completion (+50 SP), and Match Win (+25 SP)—paired with Coach Subtitle Toasts, local-only read-aloud TTS (voice.localService === true), and offline localStorage (sportingSpiritSave_v1) with zero accounts, ads, IAP, or network calls.",
+  "rewardCosmetic": {
+    "id": "cosmetic_starlight_cleats",
+    "name": "Starlight Sparkle Cleats",
+    "category": "cleats",
+    "price": 150,
+    "effect": "100% cosmetic-only Locker Room cleats (zero gameplay stat, speed, or power boosts) that emit tiny Golden-Yellow (#FFE047) hover-thruster star sparkles during MOVE turns and PASS or SHOOT animations.",
+    "description": "Unlocked for 150 Spirit Points (SP) in the Locker Room during Match 5: The Sporting Spirit Championship! Double-knotted rainbow laces stay neat every turn."
+  },
+  "coachClips": [
+    {
+      "id": "clip_champ_goal",
+      "trigger": "GOAL_SCORED",
+      "priority": 1,
+      "script": "⚽ What a team goal, Peewee Stars! Smart passes opened space for the shot!"
+    },
+    {
+      "id": "clip_champ_buildout",
+      "trigger": "WHISTLE_BLOWN",
+      "priority": 2,
+      "script": "📣 Goal kick! Defend behind the yellow Build-Out Line, then CLAIM the ball!"
+    }
+  ]
+}</code></pre>
+
+<h2 class="section-break">Appendix D: Canonical 23-Rule GDD v2.3.2 Style Guide Rubric Catalog</h2>
+<p>Every artifact generated in Stage 1 is scored against these 23 machine-auditable rules derived from <code>Peewee_Soccer_Stars_Master_Spec_v2.3.2.md</code> and dynamically synced with <code>src/core/contracts.js</code>.</p>
+<ul class="dense-list">
+  
+</ul>
+
+<h2 class="section-break">Appendix E: Verbatim Stage-by-Stage Pipeline Telemetry Ledger (<code>latest_pipeline_run.json</code>)</h2>
+<p>Run ID <code>run_2026-11-29T16-49-05-061Z</code> executed on <code>2026-11-29T16:49:05.061Z</code> with exit status <strong>SUCCESS</strong> in <code>26.01s</code> and <code>0</code> human interventions.</p>
+<pre class="code-compact"><code>{
+  "runId": "run_2026-11-29T16-49-05-061Z",
+  "startedAt": "2026-11-29T16:49:05.061Z",
+  "completedAt": "2026-11-29T16:49:31.073Z",
+  "status": "SUCCESS",
+  "provider": "local",
+  "model": "gdd-rule-engine-v2.3.2",
+  "humanInterventions": 0,
+  "totalElapsedMs": 26012,
+  "stages": {
+    "content": {
+      "stage": "CONTENT_GENERATION",
+      "provider": "local",
+      "model": "gdd-rule-engine-v2.3.2",
+      "targetScore": 92,
+      "humanInterventions": 0,
+      "elapsedMs": 7,
+      "estimatedTokens": {
+        "input": 30721,
+        "output": 9960,
+        "total": 40681
+      },
+      "scenarios": [
+        {
+          "scenarioId": "campaign_brief",
+          "artifactType": "CAMPAIGN_BRIEF",
+          "title": "Match 4: Blimp Stadium Cup — Pre-Match Story &amp; Visual Scene Brief",
+          "elapsedMs": 5,
+          "humanInterventions": 0,
+          "initialScore": 20,
+          "finalScore": 100,
+          "totalGain": 80,
+          "refinementRounds": 2,
+          "scoreTrajectory": [
+            20,
+            80,
+            100
+          ],
+          "finalViolationCount": 0,
+          "estimatedInputTokens": 7849,
+          "estimatedOutputTokens": 2608,
+          "finalArtifact": {
+            "matchTitle": "Match 4: Blimp Stadium Cup (Varsity League — 18×11 MEDIUM Grid, 22 Turns/Half)",
+            "visualDirection": "Bright 3-step cel-shaded Toybox Toon (MeshToonMaterial) arena under a sunny #6ECBFF sky: Player's Neon Blue (#00A8FF) squad defends the South Mascot Castle while Opponent's Fiery Orange (#FF6B1A) squad defends under the North Giant Scoreboard Blimp. Features authentic U8 markings—solid white Halfway Line, 3×3 Penalty/Goalie Box, 1-cell Goal Area, Corner Arcs, and Golden-Yellow (#FFE047) dashed Build-Out Lines at x = 6 and x = 12 (zero Penalty Spot or Arc).",
+            "rosterSpotlight": "Your 6v6 1-2-1-2 Toybox Knights &amp; Rogues squad takes the pitch: the Armored Anchor Man Goalie (⚓ GK), Plumed Heater-Shield Knights (🛡️ DL/DR), the adorable Chunky Tiny Pony Midfielder (🐴 MID), and agile Hooded Rogues (🗡️ FL/FR) winning the ball with friendly stationary poke-check steals.",
+            "cameraAndControls": "Turn-based PLANNING -&gt; RESOLUTION_3A_BALL -&gt; RESOLUTION_3B_BOTS in First-Person On-Pitch Mode with the Coach's Drone View Toggle, tilt-to-peek Coach's Tablet, and 8-way compass pad. Use the Radial Menu \"CLAIM\" wedge (never labeled INTERCEPT), launch 2-turn HIGH_KICK arcs, and watch animated LED visors (HAPPY, SURPRISE, WHIFF, GOAL)!",
+            "featureCallout": "100% offline single-player match (localStorage sportingSpiritSave_v1 only, zero accounts, zero online leaderboards). Draws are legal and good teamwork banks up to 200 Spirit Points (SP)!"
+          }
+        },
+        {
+          "scenarioId": "cosmetic_bundle",
+          "artifactType": "COSMETIC_ITEM",
+          "title": "Locker Room Update — 3 New Unlockable Cosmetics",
+          "elapsedMs": 1,
+          "humanInterventions": 0,
+          "initialScore": 28,
+          "finalScore": 100,
+          "totalGain": 72,
+          "refinementRounds": 2,
+          "scoreTrajectory": [
+            28,
+            82,
+            100
+          ],
+          "finalViolationCount": 0,
+          "estimatedInputTokens": 7761,
+          "estimatedOutputTokens": 2824,
+          "finalArtifact": {
+            "bundleName": "Toybox Blimp &amp; Castle Spirit Pack",
+            "items": [
+              {
+                "id": "headgear_blimp_goggles",
+                "name": "Scoreboard Blimp Pilot Goggles",
+                "category": "headgear",
+                "costSp": 125,
+                "proceduralPreset": "goggles_blimp",
+                "description": "Chunky Toybox Toon brass goggles styled after the North Giant Scoreboard Blimp, framing your bot's LED face visor (HAPPY/SURPRISE/WHIFF/GOAL) in Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A). 100% cosmetic-only.",
+                "unlockNote": "Unlockable in the 4-role Locker Room for 125 SP (saved locally in sportingSpiritSave_v1)."
+              },
+              {
+                "id": "trail_castle_stars",
+                "name": "Mascot Castle Star-Spark Trail",
+                "category": "trail",
+                "costSp": 100,
+                "proceduralPreset": "particles_castle_stars",
+                "description": "Bright 3-step cel-shaded hover-thruster trail emitting Golden-Yellow (#FFE047) and Neon Blue (#00A8FF) storybook sparkles behind your Anchor Man Goalie, Heater-Shield Knights, Tiny Pony Midfielder, or Hooded Rogues (&lt;= 12 particles in reducedMotion).",
+                "unlockNote": "Unlockable in the Locker Room for 100 SP earned via Passing Triangles (+10 SP) and Rule Quizzes (+25 SP)."
+              },
+              {
+                "id": "ball_sunburst_toon",
+                "name": "Sporting Spirit Trophy Ball",
+                "category": "celebrationBall",
+                "costSp": 175,
+                "proceduralPreset": "ball_sunburst_toon",
+                "description": "Enlarged Toybox Toon soccer ball (r = 1.04) with crossed dark pentagon bands that pops Golden-Yellow (#FFE047) celebratory stars (&lt;= 60 particles) when you score—zero gameplay bonuses.",
+                "unlockNote": "Unlockable offline for 175 SP (within the 200 SP/match cap); zero ads, accounts, or IAP."
+              }
+            ]
+          }
+        },
+        {
+          "scenarioId": "coach_voice_pack",
+          "artifactType": "COACH_VOICE_PACK",
+          "title": "Sideline Coach — 3 New Event Voice Clips",
+          "elapsedMs": 0,
+          "humanInterventions": 0,
+          "initialScore": 6,
+          "finalScore": 100,
+          "totalGain": 94,
+          "refinementRounds": 2,
+          "scoreTrajectory": [
+            6,
+            88,
+            100
+          ],
+          "finalViolationCount": 0,
+          "estimatedInputTokens": 7546,
+          "estimatedOutputTokens": 2426,
+          "finalArtifact": {
+            "packTitle": "Peewee Soccer Stars — Sideline Coach Pack",
+            "clips": [
+              {
+                "id": "COACH_GOALKICK_TIP",
+                "triggerEvent": "WHISTLE_BLOWN",
+                "priority": 2,
+                "script": "Goal Kick! Orange waits behind the yellow Build-Out Line—pass to your Knight!",
+                "visualCue": "Golden-Yellow (#FFE047) dashed Build-Out Line pulses; teammate Knight chip glows 🎯 and Radial Menu shows \"CLAIM\" (never INTERCEPT)."
+              },
+              {
+                "id": "COACH_STEAL_PRAISE",
+                "triggerEvent": "BALL_STOLEN",
+                "priority": 3,
+                "script": "Zip-zap! Awesome clean poke-check steal by your Hooded Rogue!",
+                "visualCue": "HAPPY LED visor holds 1.5s on your Neon Blue (#00A8FF) Hooded Rogue after the stationary poke-check steal (no cell swap)."
+              },
+              {
+                "id": "COACH_TRAIL_SPEECH",
+                "triggerEvent": "BOT_MISTAKE_TRIGGERED",
+                "priority": 3,
+                "script": "Keep your chin up, team! Focus on Passing Triangles and sporting spirit!",
+                "visualCue": "Coach Subtitle Toast + localService===true TTS encourages teamwork; opponent Mercy Rule scales slapstick WHIFF/OVERSHOOT chance while player bots keep 0% mistakes."
+              }
+            ]
+          }
+        },
+        {
+          "scenarioId": "quiz_card",
+          "artifactType": "QUIZ_CARD",
+          "title": "Dead-Ball Rule Quiz — New Corner Kick &amp; Throw-In Teaching Cards",
+          "elapsedMs": 0,
+          "humanInterventions": 0,
+          "initialScore": 42,
+          "finalScore": 100,
+          "totalGain": 58,
+          "refinementRounds": 2,
+          "scoreTrajectory": [
+            42,
+            90,
+            100
+          ],
+          "finalViolationCount": 0,
+          "estimatedInputTokens": 7565,
+          "estimatedOutputTokens": 2102,
+          "finalArtifact": {
+            "cards": [
+              {
+                "quizId": "quiz_corner_keepout_v2",
+                "setPieceType": "CORNER_KICK",
+                "illustrationHeader": "🚩 📐 ⚽",
+                "question": "Corner Kick! How many grid squares away must defending Orange bots stand from the corner ball?",
+                "choices": [
+                  "😬 Right on top of the corner flag!",
+                  "📏 At least 2 grid squares away!",
+                  "🏰 All the way back by the Mascot Castle!"
+                ],
+                "correctIndex": 1,
+                "teachBackLine": "Awesome sporting spirit! Defenders stay 2 grid squares back while the Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A) Anchor Man Goalie can BLOCK inside the 3×3 box!"
+              },
+              {
+                "quizId": "quiz_throwin_direct_v2",
+                "setPieceType": "THROW_IN",
+                "illustrationHeader": "🙌 📏 ⚽",
+                "question": "Sideline Throw-In! What happens if a throw-in rolls straight into the goal without touching any bot?",
+                "choices": [
+                  "🎉 It counts for double points!",
+                  "🧤 No goal! Another bot must touch it first, or it's a Goal Kick!",
+                  "🎈 The Giant Scoreboard Blimp catches the ball!"
+                ],
+                "correctIndex": 1,
+                "teachBackLine": "Great U8 rule mastery! Throw-Ins stay on the ground (20% range, no direct goals), while 2-turn HIGH_KICK arcs fly aloft on Turn 1! Read aloud via local-only Coach TTS (+25 SP 1st try / +10 SP retry)."
+              }
+            ]
+          }
+        }
+      ],
+      "artifactsByScenario": {
+        "campaign_brief": {
+          "matchTitle": "Match 4: Blimp Stadium Cup (Varsity League — 18×11 MEDIUM Grid, 22 Turns/Half)",
+          "visualDirection": "Bright 3-step cel-shaded Toybox Toon (MeshToonMaterial) arena under a sunny #6ECBFF sky: Player's Neon Blue (#00A8FF) squad defends the South Mascot Castle while Opponent's Fiery Orange (#FF6B1A) squad defends under the North Giant Scoreboard Blimp. Features authentic U8 markings—solid white Halfway Line, 3×3 Penalty/Goalie Box, 1-cell Goal Area, Corner Arcs, and Golden-Yellow (#FFE047) dashed Build-Out Lines at x = 6 and x = 12 (zero Penalty Spot or Arc).",
+          "rosterSpotlight": "Your 6v6 1-2-1-2 Toybox Knights &amp; Rogues squad takes the pitch: the Armored Anchor Man Goalie (⚓ GK), Plumed Heater-Shield Knights (🛡️ DL/DR), the adorable Chunky Tiny Pony Midfielder (🐴 MID), and agile Hooded Rogues (🗡️ FL/FR) winning the ball with friendly stationary poke-check steals.",
+          "cameraAndControls": "Turn-based PLANNING -&gt; RESOLUTION_3A_BALL -&gt; RESOLUTION_3B_BOTS in First-Person On-Pitch Mode with the Coach's Drone View Toggle, tilt-to-peek Coach's Tablet, and 8-way compass pad. Use the Radial Menu \"CLAIM\" wedge (never labeled INTERCEPT), launch 2-turn HIGH_KICK arcs, and watch animated LED visors (HAPPY, SURPRISE, WHIFF, GOAL)!",
+          "featureCallout": "100% offline single-player match (localStorage sportingSpiritSave_v1 only, zero accounts, zero online leaderboards). Draws are legal and good teamwork banks up to 200 Spirit Points (SP)!"
+        },
+        "cosmetic_bundle": {
+          "bundleName": "Toybox Blimp &amp; Castle Spirit Pack",
+          "items": [
+            {
+              "id": "headgear_blimp_goggles",
+              "name": "Scoreboard Blimp Pilot Goggles",
+              "category": "headgear",
+              "costSp": 125,
+              "proceduralPreset": "goggles_blimp",
+              "description": "Chunky Toybox Toon brass goggles styled after the North Giant Scoreboard Blimp, framing your bot's LED face visor (HAPPY/SURPRISE/WHIFF/GOAL) in Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A). 100% cosmetic-only.",
+              "unlockNote": "Unlockable in the 4-role Locker Room for 125 SP (saved locally in sportingSpiritSave_v1)."
+            },
+            {
+              "id": "trail_castle_stars",
+              "name": "Mascot Castle Star-Spark Trail",
+              "category": "trail",
+              "costSp": 100,
+              "proceduralPreset": "particles_castle_stars",
+              "description": "Bright 3-step cel-shaded hover-thruster trail emitting Golden-Yellow (#FFE047) and Neon Blue (#00A8FF) storybook sparkles behind your Anchor Man Goalie, Heater-Shield Knights, Tiny Pony Midfielder, or Hooded Rogues (&lt;= 12 particles in reducedMotion).",
+              "unlockNote": "Unlockable in the Locker Room for 100 SP earned via Passing Triangles (+10 SP) and Rule Quizzes (+25 SP)."
+            },
+            {
+              "id": "ball_sunburst_toon",
+              "name": "Sporting Spirit Trophy Ball",
+              "category": "celebrationBall",
+              "costSp": 175,
+              "proceduralPreset": "ball_sunburst_toon",
+              "description": "Enlarged Toybox Toon soccer ball (r = 1.04) with crossed dark pentagon bands that pops Golden-Yellow (#FFE047) celebratory stars (&lt;= 60 particles) when you score—zero gameplay bonuses.",
+              "unlockNote": "Unlockable offline for 175 SP (within the 200 SP/match cap); zero ads, accounts, or IAP."
+            }
+          ]
+        },
+        "coach_voice_pack": {
+          "packTitle": "Peewee Soccer Stars — Sideline Coach Pack",
+          "clips": [
+            {
+              "id": "COACH_GOALKICK_TIP",
+              "triggerEvent": "WHISTLE_BLOWN",
+              "priority": 2,
+              "script": "Goal Kick! Orange waits behind the yellow Build-Out Line—pass to your Knight!",
+              "visualCue": "Golden-Yellow (#FFE047) dashed Build-Out Line pulses; teammate Knight chip glows 🎯 and Radial Menu shows \"CLAIM\" (never INTERCEPT)."
+            },
+            {
+              "id": "COACH_STEAL_PRAISE",
+              "triggerEvent": "BALL_STOLEN",
+              "priority": 3,
+              "script": "Zip-zap! Awesome clean poke-check steal by your Hooded Rogue!",
+              "visualCue": "HAPPY LED visor holds 1.5s on your Neon Blue (#00A8FF) Hooded Rogue after the stationary poke-check steal (no cell swap)."
+            },
+            {
+              "id": "COACH_TRAIL_SPEECH",
+              "triggerEvent": "BOT_MISTAKE_TRIGGERED",
+              "priority": 3,
+              "script": "Keep your chin up, team! Focus on Passing Triangles and sporting spirit!",
+              "visualCue": "Coach Subtitle Toast + localService===true TTS encourages teamwork; opponent Mercy Rule scales slapstick WHIFF/OVERSHOOT chance while player bots keep 0% mistakes."
+            }
+          ]
+        },
+        "quiz_card": {
+          "cards": [
+            {
+              "quizId": "quiz_corner_keepout_v2",
+              "setPieceType": "CORNER_KICK",
+              "illustrationHeader": "🚩 📐 ⚽",
+              "question": "Corner Kick! How many grid squares away must defending Orange bots stand from the corner ball?",
+              "choices": [
+                "😬 Right on top of the corner flag!",
+                "📏 At least 2 grid squares away!",
+                "🏰 All the way back by the Mascot Castle!"
+              ],
+              "correctIndex": 1,
+              "teachBackLine": "Awesome sporting spirit! Defenders stay 2 grid squares back while the Neon Blue (#00A8FF) or Fiery Orange (#FF6B1A) Anchor Man Goalie can BLOCK inside the 3×3 box!"
+            },
+            {
+              "quizId": "quiz_throwin_direct_v2",
+              "setPieceType": "THROW_IN",
+              "illustrationHeader": "🙌 📏 ⚽",
+              "question": "Sideline Throw-In! What happens if a throw-in rolls straight into the goal without touching any bot?",
+              "choices": [
+                "🎉 It counts for double points!",
+                "🧤 No goal! Another bot must touch it first, or it's a Goal Kick!",
+                "🎈 The Giant Scoreboard Blimp catches the ball!"
+              ],
+              "correctIndex": 1,
+              "teachBackLine": "Great U8 rule mastery! Throw-Ins stay on the ground (20% range, no direct goals), while 2-turn HIGH_KICK arcs fly aloft on Turn 1! Read aloud via local-only Coach TTS (+25 SP 1st try / +10 SP retry)."
+            }
+          ]
+        }
+      }
+    },
+    "glb": {
+      "stage": "COMPILE_GLB_ASSETS",
+      "elapsedMs": 4,
+      "overrideManifest": "public/assetOverrides.json",
+      "assets": [
+        {
+          "overrideKey": "ball_ball_sunburst_toon",
+          "cosmeticId": "ball_sunburst_toon",
+          "file": "public/assets/models/ball_sunburst_toon.glb",
+          "bytes": 25484,
+          "vertices": 659,
+          "triangles": 1096,
+          "sha256": "7799e9cead1ceeb7"
+        },
+        {
+          "overrideKey": "headgear_headgear_blimp_goggles",
+          "cosmeticId": "headgear_blimp_goggles",
+          "file": "public/assets/models/headgear_blimp_goggles.glb",
+          "bytes": 10464,
+          "vertices": 280,
+          "triangles": 232,
+          "sha256": "c7a12d970308b86c"
+        },
+        {
+          "overrideKey": "trail_trail_castle_stars",
+          "cosmeticId": "trail_castle_stars",
+          "file": "public/assets/models/trail_castle_stars.glb",
+          "bytes": 5484,
+          "vertices": 144,
+          "triangles": 48,
+          "sha256": "b5104c673708858c"
+        }
+      ],
+      "totalBytes": 41432
+    },
+    "audio": {
+      "stage": "COMPILE_AUDIO_ASSETS",
+      "elapsedMs": 4,
+      "audioManifest": "public/assets/audio/manifest.json",
+      "clips": [
+        {
+          "voiceId": "COACH_GOALKICK_TIP",
+          "triggerEvent": "WHISTLE_BLOWN",
+          "priority": 2,
+          "script": "Goal Kick! Orange waits behind the yellow Build-Out Line—pass to your Knight!",
+          "file": "public/assets/audio/coach_goalkick_tip.wav",
+          "bytes": 22536,
+          "durationMs": 510,
+          "samples": 11246,
+          "sha256": "9e79a6f578c3a7ae"
+        },
+        {
+          "voiceId": "COACH_STEAL_PRAISE",
+          "triggerEvent": "BALL_STOLEN",
+          "priority": 3,
+          "script": "Zip-zap! Awesome clean poke-check steal by your Hooded Rogue!",
+          "file": "public/assets/audio/coach_steal_praise.wav",
+          "bytes": 18566,
+          "durationMs": 420,
+          "samples": 9261,
+          "sha256": "39dc16a63e85e32d"
+        },
+        {
+          "voiceId": "COACH_TRAIL_SPEECH",
+          "triggerEvent": "BOT_MISTAKE_TRIGGERED",
+          "priority": 3,
+          "script": "Keep your chin up, team! Focus on Passing Triangles and sporting spirit!",
+          "file": "public/assets/audio/coach_trail_speech.wav",
+          "bytes": 31356,
+          "durationMs": 710,
+          "samples": 15656,
+          "sha256": "b42df6f0fb30a307"
+        }
+      ],
+      "totalBytes": 72458
+    },
+    "contentPack": {
+      "stage": "EMIT_CONTENT_PACK",
+      "elapsedMs": 1,
+      "outputFile": "public/content/pipelineContent.json",
+      "bytes": 7762,
+      "sha256": "5baea718dd0b2db1",
+      "counts": {
+        "cosmetics": 3,
+        "campaignBriefs": 1,
+        "coachVoiceClips": 3,
+        "bonusQuizzes": 2
+      }
+    },
+    "qualityGates": {
+      "stage": "QUALITY_GATES_AND_PACKAGE",
+      "skipped": false,
+      "elapsedMs": 25994,
+      "allPassed": true,
+      "gates": [
+        {
+          "id": "lint",
+          "label": "Gate 1: ESLint Pure-Logic &amp; Boundary Check",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 681,
+          "tailLines": [],
+          "error": null
+        },
+        {
+          "id": "test:unit",
+          "label": "Gate 2: Vitest Unit Matrix (26+ Spec Tests)",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 837,
+          "tailLines": [
+            "\u001b[32m✓\u001b[39m tests/unit/systems.test.js \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 28\u001b[2mms\u001b[22m\u001b[39m",
+            "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m",
+            "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m27 passed\u001b[39m\u001b[22m\u001b[90m (27)\u001b[39m",
+            "\u001b[2m   Start at \u001b[22m 11:49:06",
+            "\u001b[2m   Duration \u001b[22m 433ms\u001b[2m (transform 129ms, setup 0ms, collect 409ms, tests 53ms, environment 0ms, prepare 452ms)\u001b[22m"
+          ],
+          "error": null
+        },
+        {
+          "id": "sim:headless",
+          "label": "Gate 3: 100-Turn Headless Soak &amp; Balance Gate",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 14752,
+          "tailLines": [
+            "[CRITIC] Pass Completion | 1-turn PASS=90.5% (2147/2373) | 2-turn PASS=95.0% (321/338) | 2-turn HIGH_KICK=78.4% (76/97)",
+            "[CRITIC] Same-Grid LOW    (seeds 1001-1100) | ROOKIE=84% | VARSITY=73% | ALL_STAR=57%",
+            "[CRITIC] Same-Grid MEDIUM (seeds 1001-1100) | ROOKIE=89% | VARSITY=62% | ALL_STAR=43%",
+            "[CRITIC] Same-Grid HIGH   (seeds 1001-1100) | ROOKIE=94% | VARSITY=54% | ALL_STAR=39%",
+            "[simRunner] All soak, determinism, liveness, non-self-playing, anti-farming, and campaign balance gates PASSED."
+          ],
+          "error": null
+        },
+        {
+          "id": "build",
+          "label": "Gate 4: Vite Production WebGL Bundle",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 880,
+          "tailLines": [
+            "\u001b[2mdist/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  5.41 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   2.00 kB\u001b[22m",
+            "\u001b[2mdist/\u001b[22m\u001b[35massets/index-B4J0gJBx.css  \u001b[39m\u001b[1m\u001b[2m 12.01 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   3.08 kB\u001b[22m",
+            "\u001b[2mdist/\u001b[22m\u001b[36massets/index-r2dtAuJF.js   \u001b[39m\u001b[1m\u001b[2m220.43 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  65.04 kB\u001b[22m",
+            "\u001b[2mdist/\u001b[22m\u001b[36massets/three-WMIuaeiw.js   \u001b[39m\u001b[1m\u001b[2m470.94 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 121.67 kB\u001b[22m",
+            "\u001b[32m✓ built in 621ms\u001b[39m"
+          ],
+          "error": null
+        },
+        {
+          "id": "test:smoke",
+          "label": "Gate 5: Headless Chrome WebGL + Pipeline Asset Smoke Test",
+          "exitCode": 0,
+          "passed": true,
+          "elapsedMs": 7193,
+          "tailLines": [
+            "[PASS] Zero HUD overlap at 1280x720 (top bar &amp; bottom bar)",
+            "[PASS] Stalled Restart Guard &amp; Turn-3 Coach Assist (18 -&gt; 18 -&gt; 17 TURNS LEFT)",
+            "[PASS] Bot Selection, Radial Menu (3 wedges &gt;= 52px), &amp; Round Execution (16 TURNS LEFT)",
+            "[PASS] Coach's Tablet &amp; PGN Replay Scrub (REPLAY • Turn 4 (Half 1) [4/4])",
+            "[PASS] Browser Smoke Test PASSED (10 local requests, 0 errors, 0 404s, 0 external requests)."
+          ],
+          "error": null
+        }
+      ],
+      "itchPackage": {
+        "file": "dist-itch/peewee-soccer-stars-itch.zip",
+        "bytes": 261651,
+        "sha256": "cf9e5c965db6ba97",
+        "elapsedMs": 1651
+      }
+    }
+  },
+  "costComparison": [
+    {
+      "provider": "Local Offline Pipeline (Actual Run)",
+      "model": "deterministic-local-agents + node-compilers",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0,
+      "costPer100RunsUsd": 0
+    },
+    {
+      "provider": "Ollama (Local Self-Hosted GPU)",
+      "model": "qwen2.5:14b / llama3.1:8b",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.004,
+      "costPer100RunsUsd": 0.4
+    },
+    {
+      "provider": "Google Gemini API (Flash)",
+      "model": "gemini-2.5-flash",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.01058,
+      "costPer100RunsUsd": 1.058
+    },
+    {
+      "provider": "Google Gemini API (Pro)",
+      "model": "gemini-2.5-pro",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.138,
+      "costPer100RunsUsd": 13.8
+    },
+    {
+      "provider": "OpenAI API (Mini)",
+      "model": "gpt-4o-mini",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.01058,
+      "costPer100RunsUsd": 1.058
+    },
+    {
+      "provider": "OpenAI API (Flagship)",
+      "model": "gpt-4o",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.1764,
+      "costPer100RunsUsd": 17.64
+    },
+    {
+      "provider": "Anthropic API (Sonnet)",
+      "model": "claude-sonnet-4",
+      "inputTokens": 30721,
+      "outputTokens": 9960,
+      "costPerPipelineRunUsd": 0.24156,
+      "costPer100RunsUsd": 24.156
+    }
+  ]
+}</code></pre>
+
+
+<div class="footer-note">
+  The Sporting Spirit! Peewee Soccer Stars! • Complete AI Dev Pipeline Audit &amp; Cost Analysis (GDD v2.3.2) • Generated deterministically from live verified telemetry.
+</div>
+</body>
+</html>

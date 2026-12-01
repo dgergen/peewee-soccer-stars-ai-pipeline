@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-itch/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local
+audit*playtest
+audits_and_playtest_reports/
+assignment_06_style_guide_agent/
+assignment_07_complete_pipeline/
+audit*playtest/*
